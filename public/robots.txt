@@ -5,15 +5,33 @@ Disallow: /api/
 Disallow: /.git/
 Disallow: /node_modules/
 
-# Specific rules for common bots
 User-agent: Googlebot
 Allow: /
 
 User-agent: Bingbot
 Allow: /
 
-# Crawl delay in seconds (optional)
-Crawl-delay: 1
+User-agent: GPTBot
+Allow: /
 
-# Sitemap location
-Sitemap: https://resqlink-ph.vercel.app/sitemap.xml
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# https://resqlink.org/llms.txt
+
+Sitemap: https://resqlink.org/sitemap.xml

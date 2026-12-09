@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-PH">
   <head>
     <!-- Character Encoding & Viewport -->
     <meta charset="UTF-8" />
@@ -10,7 +10,7 @@
     <title>ResQLink - AI-Powered Disaster Response & Community Resilience</title>
     <meta
       name="description"
-      content="ResQLink is an AI-powered disaster response platform that combines offline-first technology with intelligent triage to save lives and build resilient communities."
+      content="ResQLink is a disaster-response platform for citizens, rescuers, and local government units. The web app is live at https://app.resqlink.org/. Demo stays on the device."
     />
     <meta name="keywords" content="disaster response, emergency management, AI triage, community resilience, Philippines, emergency coordination, offline-first technology" />
     <meta name="author" content="ResQLink" />
@@ -19,32 +19,33 @@
     <meta name="revisit-after" content="7 days" />
     
     <!-- Canonical URL -->
-    <link rel="canonical" href="https://resqlink-ph.vercel.app/" />
+    <link rel="canonical" href="https://resqlink.org/" />
     
     <!-- Sitemap -->
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://resqlink-ph.vercel.app/" />
+    <meta property="og:url" content="https://resqlink.org/" />
     <meta property="og:title" content="ResQLink - AI-Powered Disaster Response & Community Resilience" />
     <meta
       property="og:description"
-      content="Transform disaster response with AI-powered intelligence. ResQLink empowers communities with offline-first technology and intelligent coordination."
+      content="ResQLink is a disaster-response platform for citizens, rescuers, and local government units. The web app is live at https://app.resqlink.org/. Demo stays on the device."
     />
-    <meta property="og:image" content="https://resqlink-ph.vercel.app/resqlink-icon.png" />
+    <meta property="og:image" content="https://resqlink.org/resqlink-icon.png" />
+    <meta property="og:image:alt" content="ResQLink icon" />
     <meta property="og:site_name" content="ResQLink" />
     <meta property="og:locale" content="en_PH" />
     
     <!-- Twitter -->
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:url" content="https://resqlink-ph.vercel.app/" />
+    <meta name="twitter:url" content="https://resqlink.org/" />
     <meta name="twitter:title" content="ResQLink - AI-Powered Disaster Response" />
     <meta
       name="twitter:description"
-      content="Transform disaster response with AI-powered intelligence. ResQLink empowers communities with offline-first technology."
+      content="ResQLink is a disaster-response platform for citizens, rescuers, and local government units. The web app is live at https://app.resqlink.org/. Demo stays on the device."
     />
-    <meta name="twitter:image" content="https://resqlink-ph.vercel.app/resqlink-icon.png" />
+    <meta name="twitter:image" content="https://resqlink.org/resqlink-icon.png" />
     <meta name="twitter:creator" content="@ResQLinkPH" />
     
     <!-- Apple & Mobile -->
@@ -71,8 +72,8 @@
         "@type": "Organization",
         "name": "ResQLink",
         "description": "AI-powered disaster response platform for community resilience",
-        "url": "https://resqlink-ph.vercel.app",
-        "logo": "https://resqlink-ph.vercel.app/resqlink-icon.png",
+        "url": "https://resqlink.org",
+        "logo": "https://resqlink.org/resqlink-icon.png",
         "sameAs": [
           "https://www.facebook.com/resqlink.umak",
           "https://twitter.com/ResQLinkPH"
@@ -97,14 +98,78 @@
         "@type": "SoftwareApplication",
         "name": "ResQLink",
         "description": "AI-powered disaster response and emergency coordination platform",
-        "url": "https://resqlink-ph.vercel.app",
+        "url": "https://app.resqlink.org/",
         "applicationCategory": "Emergency Management Software",
+        "operatingSystem": "Web",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
-        },
-        "operatingSystem": "Android, iOS, Web"
+        }
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "ResQLink",
+        "url": "https://resqlink.org/",
+        "description": "ResQLink is a disaster-response platform from a University of Makati thesis, developed with UMak KALASAG DRRM. It is for citizens, rescuers, and local government units.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "ResQLink",
+          "url": "https://resqlink.org/"
+        }
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is ResQLink?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ResQLink is a disaster-response platform from a University of Makati thesis, developed with UMak KALASAG DRRM. It is for citizens, rescuers, and local government units."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where do I open the web app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The web app is at https://app.resqlink.org/ This landing page is https://resqlink.org/."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Demo send a real emergency request?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Demo on the web app stays on the device and does not send a live SOS. The dashboard preview on this page uses simulated data and cannot request emergency assistance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a public Android app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. There is no public Android release."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I do in a real emergency?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Contact 911 or your local responders. ResQLink is not a substitute for emergency services."
+            }
+          }
+        ]
       }
     </script>
     

@@ -2,12 +2,11 @@
 
 Public-facing landing page for the **ResQLink** emergency response platform, with an interactive LGU command dashboard demo.
 
-**Live site:** [resqlink-ph.vercel.app](https://resqlink-ph.vercel.app)
+**Live site:** [resqlink.org](https://resqlink.org)
 
 The Flutter web interface lives separately at
-[resqlink-app.vercel.app](https://resqlink-app.vercel.app). As verified on
-2026-10-17, configured backend domains do not resolve and online sign-in/response
-flows are unavailable. The standalone demo uses bundled simulated data.
+[app.resqlink.org](https://app.resqlink.org). Sign-in and the on-device Demo
+are available there. The dashboard preview on this page uses bundled simulated data.
 
 There is no public Android release offered by this source. APK distribution
 remains blocked by the tracked licensing, credential, signing and device gates.
