@@ -7,3 +7,5 @@ build/
 vite-*.out.log
 vite-*.err.log
 .vercel/
+.vercel
+.env*

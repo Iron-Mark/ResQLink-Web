@@ -23,7 +23,7 @@ export function Navigation() {
               <div className="absolute inset-0 bg-blue-500/20 blur-lg rounded-full group-hover:bg-blue-500/40 transition-all duration-500"></div>
               <img
                 src={resqLinkLogo}
-                alt=""
+                alt="ResQLink"
                 className="h-8 w-8 relative z-10"
               />
             </div>
@@ -72,6 +72,13 @@ export function Navigation() {
               className="text-[#fefdf5] hover:text-[#e0eaff] transition-all duration-300 relative group"
             >
               Availability
+              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#e0eaff] group-hover:w-full transition-all duration-300"></span>
+            </a>
+            <a
+              href="/#answers"
+              className="text-[#fefdf5] hover:text-[#e0eaff] transition-all duration-300 relative group"
+            >
+              Answers
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#e0eaff] group-hover:w-full transition-all duration-300"></span>
             </a>
           </div>
@@ -160,6 +167,12 @@ export function Navigation() {
               className="block text-[#fefdf5] hover:text-[#e0eaff] py-2 transition-colors duration-300"
             >
               Availability
+            </a>
+            <a
+              href="/#answers"
+              className="block text-[#fefdf5] hover:text-[#e0eaff] py-2 transition-colors duration-300"
+            >
+              Answers
             </a>
 
             <div className="pt-4 border-t border-[#e0eaff]/10 space-y-2">

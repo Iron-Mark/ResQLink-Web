@@ -5,6 +5,7 @@ import { AITriageFlow } from "./components/AITriageFlow";
 import { PlatformOverview } from "./components/PlatformOverview";
 import { SDGSection } from "./components/SDGSection";
 import { AppAvailabilitySection } from "./components/AppAvailabilitySection";
+import { AnswerSection } from "./components/AnswerSection";
 import { DashboardPreview } from "./components/DashboardPreview";
 import AchievementSection from "./components/Achievements";
 import { useEffect } from "react";
@@ -46,6 +47,8 @@ export default function App() {
       </section>
 
       <AppAvailabilitySection />
+
+      <AnswerSection />
 
       {/* Contact Section */}
       <section
