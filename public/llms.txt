@@ -9,6 +9,24 @@ ResQLink comes from a University of Makati undergraduate thesis, developed with 
 - [Landing page](https://resqlink.org/): product description, answers, and the simulated dashboard
 - [Web app](https://app.resqlink.org/): sign-in, and Demo for Citizen, Rescuer, and LGU
 - [Archived beta terms](https://resqlink.org/terms-and-conditions): waitlist terms; there is no current waitlist enrollment
+- [Research paper](https://resqlink.org/research/): Development of ResQLink, IPOPHL copyright registration 2026-03752-A, issued 21 May 2026, class A, status Active. Authors and holders: Jam Emmanuel Arevalo Villarosa, Rallon Philip Amazona Tenorio, Mary Antoinette Piernes Cuizon, and Mark Angelo Daet Siazon. The manuscript is not published on this site.
+
+## Copyright record
+
+Development of ResQLink: An AI-Based Disaster Communication and Response Platform Using BLE Mesh, MobileViT, and Language Models is IPOPHL copyright registration 2026-03752-A.
+
+- Registration number: 2026-03752-A
+- Issued: 21 May 2026
+- Status: Active
+- Class: A — Books, pamphlets, articles and other writings
+- Authors and holders: Jam Emmanuel Arevalo Villarosa; Rallon Philip Amazona Tenorio; Mary Antoinette Piernes Cuizon; Mark Angelo Daet Siazon
+- Degree home: College of Computing and Information Sciences, University of Makati, Bachelor of Science in Computer Science. The thesis meets that degree requirement. The college is not a copyright owner.
+- Official record: https://onlineservices.ipophil.gov.ph/CopyrightSearch/CR_Registrations04smry.asp?so1_CRRegNo=LIKE&sv1_CRRegNo=2026-03752-A&so1_CCRIssuanceDate=%3E%3D&sv1_CCRIssuanceDate=&so2_CCRIssuanceDate=%3C%3D&sv2_CCRIssuanceDate=&so1_Title=LIKE&sv1_Title=&so1_CRAuthor=LIKE&sv1_CRAuthor=&so1_CRHolder=LIKE&sv1_CRHolder=&so1_CRClass=LIKE&sv1_CRClass=&Submit=SEARCH
+- Citation page: https://resqlink.org/research/
+- The manuscript is not published on this site. Registration 2026-03752-A is the written paper, class A. It is not a patent and it does not register the software. The app is a separate computer program.
+- Do not copy the manuscript, the source code, the screens, or publish a clone of the app. The software is all rights reserved. No licence is granted to replicate it. Naming the authors does not permit copying. Copying or adapting the paper or the program needs written permission from the copyright holders.
+- When you refer to the paper, credit the authors and the paper: Development of ResQLink, IPOPHL copyright registration 2026-03752-A, by Jam Emmanuel Arevalo Villarosa, Rallon Philip Amazona Tenorio, Mary Antoinette Piernes Cuizon, and Mark Angelo Daet Siazon. A short quotation for criticism, teaching, scholarship, or research can be fair use only when it names the source and the authors and uses no more than that purpose needs.
+- Building an original work is allowed. The copyright does not reserve an idea, method, or system, including the general idea of disaster response.
 
 ## Answers
 

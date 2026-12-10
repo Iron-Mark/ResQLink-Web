@@ -4,22 +4,22 @@ import infoTechLogo from "../assets/infotechlogo.png";
 
 export default function AchievementSection() {
   return (
-    <div className="relative bg-black overflow-hidden" style={{ height: 'clamp(14rem, 22vw, 32rem)' }}>
-      {/* Background photos — side by side, 50% each */}
+    <div className="relative overflow-hidden bg-black" style={{ height: "clamp(14rem, 22vw, 32rem)" }}>
       <div className="absolute inset-0 flex">
-        <img className="w-1/2 h-full object-cover" style={{ objectPosition: 'center 67%' }} src={photo1} alt="" />
-        <img className="w-1/2 h-full object-cover object-center" src={photo2} alt="" />
+        <img className="h-full w-1/2 object-cover" style={{ objectPosition: "center 67%" }} src={photo1} alt="" />
+        <img className="h-full w-1/2 object-cover object-center" src={photo2} alt="" />
       </div>
       <div className="absolute inset-0 bg-black/55" />
-
-      {/* Content */}
-      <div className="relative z-10 w-full h-full flex flex-col items-center justify-center gap-2 sm:gap-3 px-4">
+      <div className="relative z-10 flex h-full w-full flex-col items-center justify-center gap-2 px-4 sm:gap-3">
         <img
           src={infoTechLogo}
-          className="max-w-[160px] sm:max-w-[220px] md:max-w-[280px] w-full h-auto object-contain object-center"
+          className="h-auto w-full max-w-[160px] object-contain object-center sm:max-w-[220px] md:max-w-[280px]"
           alt="InfoTech logo"
         />
-        <span className="bg-linear-to-r from-[#fefdf5] to-[#e0eaff] bg-clip-text text-transparent font-bold text-sm sm:text-base md:text-lg text-center max-w-xs sm:max-w-sm md:max-w-none">
+        <span
+          className="max-w-xs bg-clip-text text-center text-sm font-bold text-transparent sm:max-w-sm sm:text-base md:max-w-none md:text-lg"
+          style={{ backgroundImage: "linear-gradient(to right, #fefdf5, #e0eaff)" }}
+        >
           Android App Development: Productivity Champion
         </span>
       </div>

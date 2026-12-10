@@ -21,6 +21,9 @@ import {
   Building2,
 } from "lucide-react";
 import { useDemoMode } from "../context/DemoModeContext";
+import { usePageTheme } from "../context/PageTheme";
+import { WEB_APP_URL } from "../utils/availability";
+import { bodyFont, displayFont, numberFont } from "./landing/frame";
 import {
   useScenarioPlayback,
   formatAgeLabel,
@@ -144,6 +147,7 @@ export function DashboardPreview() {
   const [expandedIncidentId, setExpandedIncidentId] = useState<string | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const { isDemoActive, toggleDemo } = useDemoMode();
+  const { dark } = usePageTheme();
 
   // Scroll section into view and switch to Command tab when demo activates
   useEffect(() => {
@@ -183,28 +187,273 @@ export function DashboardPreview() {
     { id: "alerts"  as const, label: "Alerts",  icon: Megaphone },
   ];
 
+  const roles = [
+    {
+      number: "01",
+      kicker: "COMMUNITY",
+      title: "Citizen Portal",
+      body: "One-tap reporting with offline tracking — know when help is coming, even off-grid.",
+      mark: "/landing/stakeholder-citizen.png",
+      markOpacity: 1,
+      crop: true,
+      listHeight: 180,
+      surface: "#f5f8ff",
+      border: "#051439",
+      ink: "#00299a",
+      titleInk: "#00299a",
+      pill: "#e0eaff",
+      pillBorder: "#032277",
+      darkSurface: "#121a2e",
+      darkBorder: "#3d5a9a",
+      darkInk: "#9eb6ff",
+      darkTitle: "#d6e2ff",
+      darkPill: "#1a2744",
+      darkPillBorder: "#6b8cff",
+      points: [
+        ["One-Tap Emergency Reporting", "GPS auto-location with AI severity assessment"],
+        ["Offline Status Tracking", "Progress updates without internet"],
+        ["Community Alert Feed", "Nearby incidents and evacuation notices"],
+        ["Preparedness Resources", "Go-bag checklists and evacuation routes"],
+      ],
+      href: WEB_APP_URL,
+      label: "Explore Citizen Portal",
+    },
+    {
+      number: "02",
+      kicker: "FIRST RESPONDERS",
+      title: "Rescuer Dashboard",
+      body: "Self-assign missions, view GPS heatmaps, and accept incidents by expertise.",
+      mark: "/landing/stakeholder-rescuer.png",
+      markOpacity: 0.5,
+      crop: false,
+      listHeight: 193,
+      surface: "#fff5f5",
+      border: "#61130f",
+      ink: "#c62828",
+      titleInk: "#c21414",
+      pill: "#ffe2e0",
+      pillBorder: "#661717",
+      darkSurface: "#241416",
+      darkBorder: "#8a3a36",
+      darkInk: "#ffb4ae",
+      darkTitle: "#ffd0cb",
+      darkPill: "#3a1c1c",
+      darkPillBorder: "#e07a72",
+      points: [
+        ["Self-Assignment System", "Accept incidents by skill — Boat, Fire, Medical, or SAR"],
+        ["Real-Time GPS Heatmaps", "Live density maps for priority zones"],
+        ["Secure Team Comms", "Encrypted multi-team channels"],
+        ["AI Triage Briefings", "1-sentence summaries with severity scores"],
+      ],
+      href: WEB_APP_URL,
+      label: "Explore rescuer tools",
+    },
+    {
+      number: "03",
+      kicker: "GOVERNMENT",
+      title: "LGU Command Center",
+      body: "Coordinate multi-agency assets and track resources in real time.",
+      mark: "/landing/stakeholder-lgu.png",
+      markOpacity: 0.6,
+      crop: false,
+      listHeight: 206,
+      surface: "#fefdf5",
+      border: "#373525",
+      ink: "#49462c",
+      titleInk: "#49462c",
+      pill: "#fefcec",
+      pillBorder: "#49462c",
+      darkSurface: "#1c1b16",
+      darkBorder: "#6b6550",
+      darkInk: "#e6d7a8",
+      darkTitle: "#f3e6c0",
+      darkPill: "#2a281c",
+      darkPillBorder: "#c4b27a",
+      points: [
+        ["Multi-Agency Coordination", "Unified command for PNP, BFP, Medical, LGU, and NGOs"],
+        ["Resource Tracking", "Real-time inventory of boats, supplies, and vehicles"],
+        ["Analytics & Reporting", "Response metrics and post-disaster data"],
+        ["Role-Based Access", "Secure permissions across agencies"],
+      ],
+      href: "#dashboard-board",
+      label: "explore command center",
+    },
+  ];
+
   return (
     <section
       id="dashboard"
       ref={sectionRef}
-      className="py-20 bg-linear-to-br from-[#0a0a08] via-[#161613] to-[#1f1f1c]"
+      className={`px-4 py-20 sm:px-6 ${dark ? "bg-[#0e131b]" : "bg-[#f4f7fb]"}`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto mb-16 max-w-6xl">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex max-w-[480px] flex-col gap-8">
+            <div className={`h-px w-8 ${dark ? "bg-[#97b6f7]" : "bg-[#0033ad]"}`} />
+            <h2
+              className={`text-[clamp(32px,5vw,40px)] leading-tight tracking-[-1px] ${dark ? "text-[#f4f7ff]" : "text-[#0033ad]"}`}
+              style={{ fontFamily: displayFont, fontWeight: 600 }}
+            >
+              One Application,
+              <span className="mt-1 block italic text-[#e72218]" style={{ fontWeight: 700 }}>
+                Multiple Stakeholders
+              </span>
+            </h2>
+            <p className={`text-xs leading-normal ${dark ? "text-[#c5d0e4]" : "text-[#191f29]"}`} style={{ fontFamily: bodyFont }}>
+              Tailored interfaces and tools designed for citizens, rescue teams,
+              and government agencies — each optimized for their unique role in
+              disaster response.
+            </p>
+          </div>
+          <div className="flex items-end gap-6 sm:gap-12" aria-hidden>
+            <div className="flex w-14 flex-col items-center gap-2">
+              <div className="relative aspect-[90/144] w-full overflow-hidden rounded bg-[#e1e5ea]">
+                <div className="absolute top-1/2 left-1/2 h-14 w-9 -translate-x-1/2 -translate-y-1/2 rounded bg-[#97b6f7]" />
+              </div>
+              <p className={`text-xs uppercase ${dark ? "text-[#c5d0e4]" : "text-[#191f29]"}`} style={{ fontFamily: bodyFont }}>Mobile</p>
+            </div>
+            <div className="flex w-20 flex-col items-center gap-2">
+              <div className="relative h-[90px] w-full overflow-hidden rounded bg-[#e1e5ea]">
+                <div className="absolute top-1/2 left-1/2 size-14 -translate-x-1/2 -translate-y-1/2 rounded bg-[#97b6f7]" />
+              </div>
+              <p className={`text-xs uppercase ${dark ? "text-[#c5d0e4]" : "text-[#191f29]"}`} style={{ fontFamily: bodyFont }}>Tablet</p>
+            </div>
+            <div className="flex w-20 flex-col items-center gap-4">
+              <div className="flex w-full flex-col items-center gap-2">
+                <div className="relative h-14 w-full overflow-hidden rounded bg-[#e1e5ea]">
+                  <div className="absolute top-1/2 left-1/2 h-9 w-14 -translate-x-1/2 -translate-y-1/2 rounded bg-[#97b6f7]" />
+                </div>
+                <div className="flex w-12 flex-col items-center gap-1">
+                  <div className="h-2 w-5 bg-[#e1e5ea]" />
+                  <div className="h-1 w-full bg-[#e1e5ea]" />
+                </div>
+              </div>
+              <p className={`text-xs uppercase ${dark ? "text-[#c5d0e4]" : "text-[#191f29]"}`} style={{ fontFamily: bodyFont }}>Desktop</p>
+            </div>
+          </div>
+        </div>
+        <div className="stakeholder-cards mt-10 grid gap-8 md:grid-cols-2">
+          {roles.map((role) => (
+            <article
+              key={role.title}
+              className="relative flex min-h-[548px] flex-col justify-between gap-6 overflow-hidden border p-8"
+              style={{
+                background: dark ? role.darkSurface : role.surface,
+                borderColor: dark ? role.darkBorder : role.border,
+              }}
+            >
+              <div
+                className="pointer-events-none absolute h-[251px] w-[253px] overflow-hidden"
+                style={{
+                  left: "calc(50% + 55.33px)",
+                  top: "calc(50% - 148.5px)",
+                  transform: "translate(-50%, -50%)",
+                  opacity: role.markOpacity,
+                }}
+              >
+                <img
+                  src={role.mark}
+                  alt=""
+                  className={role.crop ? "absolute max-w-none" : "absolute inset-0 h-full w-full object-fill"}
+                  style={
+                    role.crop
+                      ? { top: "-47.76%", left: "-18.87%", height: "208.98%", width: "138.01%" }
+                      : { objectPosition: "bottom" }
+                  }
+                />
+              </div>
+              <div className="relative flex h-[59px] items-center justify-between">
+                <span className="text-[40px] leading-[59px]" style={{ fontFamily: numberFont, color: dark ? role.darkInk : role.ink }}>
+                  {role.number}
+                </span>
+                <span
+                  className="border px-[9px] py-2 text-[10px] leading-[13px]"
+                  style={{
+                    fontFamily: bodyFont,
+                    fontWeight: 500,
+                    color: dark ? role.darkInk : role.ink,
+                    background: dark ? role.darkPill : role.pill,
+                    borderColor: dark ? role.darkPillBorder : role.pillBorder,
+                  }}
+                >
+                  {role.kicker}
+                </span>
+              </div>
+              <h3
+                className="relative text-2xl leading-8 tracking-[-0.025em]"
+                style={{ fontFamily: displayFont, fontWeight: 700, color: dark ? role.darkTitle : role.titleInk }}
+              >
+                {role.title}
+              </h3>
+              <p className="relative text-xs leading-4" style={{ fontFamily: bodyFont, color: dark ? "#c5d0e4" : "#191f29" }}>
+                {role.body}
+              </p>
+              <div className={`relative h-px w-full ${dark ? "bg-[#3d4d6b]" : "bg-[#3d495c]"}`} />
+              <ul
+                className="relative flex w-full max-w-[297px] shrink-0 flex-col items-start gap-4"
+                style={{ minHeight: role.listHeight }}
+              >
+                {role.points.map(([title, detail]) => (
+                  <li
+                    key={title}
+                    className="flex w-full shrink-0 grow-0 items-center self-stretch"
+                    style={{ gap: 6, minHeight: 33 }}
+                  >
+                    <span
+                      aria-hidden
+                      className="box-border size-[22px] shrink-0 grow-0 rounded-full border-2 border-[#0649db] bg-cover bg-center"
+                      style={{ backgroundImage: "url(/landing/stakeholder-mark.png)" }}
+                    />
+                    <div className="flex min-h-[33px] w-[270px] shrink-0 grow-0 flex-col items-start gap-1">
+                      <p
+                        className="h-4 w-[270px] shrink-0 grow-0 self-stretch text-xs leading-4 font-bold"
+                        style={{ fontFamily: bodyFont, color: dark ? "#d6e2ff" : "#032277" }}
+                      >
+                        {title}
+                      </p>
+                      <p
+                        className="w-[270px] shrink-0 grow-0 text-[10px] leading-[13px] font-normal"
+                        style={{ fontFamily: bodyFont, minHeight: 13, color: dark ? "#9aabc4" : "#191f29" }}
+                      >
+                        {detail}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <div className={`relative h-px w-full ${dark ? "bg-[#3d4d6b]" : "bg-[#3d495c]"}`} />
+              <a
+                href={role.href}
+                className="relative inline-flex items-center gap-4 text-xs uppercase"
+                style={{ fontFamily: bodyFont, color: dark ? role.darkInk : role.ink }}
+                {...(role.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              >
+                {role.label}
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden>
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" />
+                </svg>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+      <div id="dashboard-board" className="max-w-7xl mx-auto rounded-[28px] bg-[#12141c] px-4 py-12 sm:px-6 lg:px-8">
 
         {/* ── Section header ── */}
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 mb-6 bg-[#e0eaff]/5 border border-[#e0eaff]/20 backdrop-blur-sm text-[#e0eaff] text-sm font-medium px-5 py-2.5 rounded-full">
             <ShieldAlert className="h-4 w-4 text-red-400" />
-            LGU Command Center
+            Dark preview · LGU Command Center
           </div>
-          <h2 className="text-5xl font-bold text-[#fefdf5] mb-6 tracking-tight">
-            <span className="bg-gradient-to-r from-[#fefdf5] to-[#e0eaff] bg-clip-text text-transparent">
-              Unified Command Dashboard
-            </span>
+          <h2
+            className="mb-6 text-5xl tracking-tight text-[#f4f7ff]"
+            style={{ fontFamily: "'Playfair Display', Georgia, serif", fontWeight: 600 }}
+          >
+            Unified Command Dashboard
           </h2>
           <p className="text-xl text-[#e0eaff]/70 max-w-3xl mx-auto leading-relaxed">
-            Real-time operational overview for Local Government Units to
-            coordinate multi-agency disaster response efforts effectively.
+            Simulated LGU board. The incidents below are scenario data and
+            do not dispatch a live response.
           </p>
 
           <div className="mt-8 flex justify-center">
