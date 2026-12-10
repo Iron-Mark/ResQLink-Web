@@ -13,16 +13,27 @@ const publicUrlFiles = [
   "src/components/HeroSection.tsx",
   "src/components/Navigation.tsx",
   "src/utils/seo.ts",
+  "public/llms.txt",
 ];
 
 describe("deployment configuration", () => {
-  it("does not advertise the retired ResQLink web hosts", () => {
+  it("advertises the live ResQLink hosts", () => {
     for (const relativePath of publicUrlFiles) {
       const source = readFileSync(join(repositoryRoot, relativePath), "utf8");
+      expect(source, relativePath).not.toMatch(/https:\/\/web\.resqlink\.org/i);
       expect(source, relativePath).not.toMatch(
-        /https:\/\/(?:web\.)?resqlink\.org/i
+        /https:\/\/resqlink-(?:ph|app)\.vercel\.app/i
       );
     }
+
+    const index = readFileSync(join(repositoryRoot, "index.html"), "utf8");
+    expect(index).toContain('href="https://resqlink.org/"');
+
+    const availability = readFileSync(
+      join(repositoryRoot, "src/utils/availability.ts"),
+      "utf8"
+    );
+    expect(availability).toContain("https://app.resqlink.org/");
   });
 
   it("ships the public icon and Vercel SPA rewrite", () => {

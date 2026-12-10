@@ -22,16 +22,17 @@ export const updateSEO = (config: SEOConfig) => {
     title,
     description,
     keywords,
-    image = "https://resqlink-ph.vercel.app/resqlink-icon.png",
+    image = "https://resqlink.org/resqlink-icon.png",
     url = typeof window !== "undefined"
       ? window.location.href
-      : "https://resqlink-ph.vercel.app",
+      : "https://resqlink.org",
     type = "website",
     author = "ResQLink",
   } = config;
 
   // Update title
   document.title = title;
+  updateOrCreateLink("canonical", url);
 
   // Update meta tags
   updateOrCreateMetaTag("description", description);
@@ -48,7 +49,8 @@ export const updateSEO = (config: SEOConfig) => {
   updateOrCreateMetaTag("twitter:title", title, "name");
   updateOrCreateMetaTag("twitter:description", description, "name");
   updateOrCreateMetaTag("twitter:image", image, "name");
-  updateOrCreateMetaTag("twitter:card", "summary_large_image", "name");
+  updateOrCreateMetaTag("twitter:card", "summary", "name");
+  updateOrCreateMetaTag("og:image:alt", "ResQLink icon", "property");
 
   // Article specific
   if (config.publishedDate) {
@@ -62,9 +64,16 @@ export const updateSEO = (config: SEOConfig) => {
   }
 };
 
-/**
- * Update or create a meta tag
- */
+const updateOrCreateLink = (rel: string, href: string) => {
+  let tag = document.querySelector(`link[rel="${rel}"]`) as HTMLLinkElement | null;
+  if (!tag) {
+    tag = document.createElement("link");
+    tag.rel = rel;
+    document.head.appendChild(tag);
+  }
+  tag.href = href;
+};
+
 const updateOrCreateMetaTag = (
   name: string,
   content: string,
@@ -121,11 +130,13 @@ export const DEFAULT_SEO = {
       "Transform disaster response with AI-powered intelligence. ResQLink empowers communities with offline-first technology and intelligent coordination for emergency management.",
     keywords:
       "disaster response, emergency management, AI triage, community resilience, Philippines, emergency coordination",
+    url: "https://resqlink.org/",
   },
   termsAndConditions: {
     title: "Waitlist & Beta Tester Terms and Conditions - ResQLink",
     description:
-      "Read ResQLink's Waitlist & Beta Tester Terms and Conditions. Learn about data collection, user obligations, and our commitment to privacy.",
+      "Archived ResQLink beta terms. This site has no waitlist enrollment and no public Android release. The dashboard demo uses simulated data.",
     keywords: "terms and conditions, privacy policy, beta testing, waitlist",
+    url: "https://resqlink.org/terms-and-conditions",
   },
 };

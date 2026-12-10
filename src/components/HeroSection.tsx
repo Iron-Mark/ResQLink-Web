@@ -1,6 +1,6 @@
 import { Button } from "./ui/button";
 import { Zap, Shield, Globe, Monitor } from "lucide-react";
-import { WEB_APP_URL } from "../utils/availability";
+import { AVAILABILITY, WEB_APP_URL } from "../utils/availability";
 
 export function HeroSection() {
   return (
@@ -52,9 +52,8 @@ export function HeroSection() {
           </div>
 
           <p className="text-[#e0eaff]/70 max-w-3xl mx-auto mb-20 leading-relaxed">
-            Portfolio demonstration with simulated data. Android releases and
-            online emergency-response services are currently unavailable.
-            For real emergencies, contact 911 or your local responders.
+            {AVAILABILITY.online} {AVAILABILITY.demo} For a real emergency,
+            contact 911 or your local responders.
           </p>
 
           {/* Stats */}
@@ -66,7 +65,7 @@ export function HeroSection() {
                 </div>
               </div>
               <div className="text-3xl font-bold text-[#fefdf5] mb-2">
-                Offline-First Compatability
+                Offline-First Compatibility
               </div>
               <div className="text-[#e0eaff]/70">
                 Keeps people connected in all situations

@@ -1,8 +1,8 @@
-export const WEB_APP_URL = "https://resqlink-app.vercel.app/";
+export const WEB_APP_URL = "https://app.resqlink.org/";
 
 export const AVAILABILITY = {
   android: "Android release unavailable",
   androidDetail: "There is currently no public Android release available.",
-  online: "Online emergency-response services are currently unavailable. The web app opens its interface, but online sign-in and response flows require a restored backend.",
-  demo: "The standalone dashboard demo uses simulated data and needs no account or backend.",
+  online: "The web app is live. Sign in for response, or open Demo for Citizen, Rescuer, and LGU. Demo stays on the device.",
+  demo: "The dashboard preview on this page uses simulated data and needs no account.",
 } as const;

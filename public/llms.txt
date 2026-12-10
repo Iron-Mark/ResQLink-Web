@@ -1,0 +1,19 @@
+# ResQLink
+
+> ResQLink is a disaster-response platform for citizens, rescuers, and local government units. The web app is live at https://app.resqlink.org/. This landing page is https://resqlink.org/.
+
+ResQLink comes from a University of Makati undergraduate thesis, developed with UMak KALASAG DRRM. There is no public Android release. Demo on the web app stays on the device and does not send a live SOS. The dashboard on this site uses simulated data and cannot request emergency assistance. For a real emergency, contact 911 or local responders.
+
+## Pages
+
+- [Landing page](https://resqlink.org/): product description, answers, and the simulated dashboard
+- [Web app](https://app.resqlink.org/): sign-in, and Demo for Citizen, Rescuer, and LGU
+- [Archived beta terms](https://resqlink.org/terms-and-conditions): waitlist terms; there is no current waitlist enrollment
+
+## Answers
+
+- [What is ResQLink?](https://resqlink.org/#answers): University of Makati thesis platform for citizens, rescuers, and local governments, developed with UMak KALASAG DRRM.
+- [Where do I open the web app?](https://resqlink.org/#answers): https://app.resqlink.org/
+- [Does Demo send a real emergency request?](https://resqlink.org/#answers): No. Demo stays on the device and does not send a live SOS.
+- [Is there a public Android app?](https://resqlink.org/#answers): No public Android release.
+- [What should I do in a real emergency?](https://resqlink.org/#answers): Contact 911 or your local responders. ResQLink is not a substitute for emergency services.
