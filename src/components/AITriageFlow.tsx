@@ -62,16 +62,16 @@ export function AITriageFlow() {
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-16 lg:flex-row lg:items-start lg:gap-20">
             {steps.map(([step, image, title, body]) => (
-              <figure key={title} className="flex w-[250px] flex-col items-center gap-12">
-                <span className="rounded-full border border-[#97b6f7] bg-[#e0eaff] px-4 py-2 text-xs text-[#191f29]">
+              <figure key={title} className="flex w-[250px] flex-col items-center">
+                <span className="border border-[#97b6f7] bg-[#e0eaff] px-4 py-2 text-xs text-[#191f29]">
                   STEP {step}
                 </span>
                 <PhoneShot
                   screen={image}
                   alt={`${title} phone preview. Simulated product screen.`}
-                  className="w-[185px]"
+                  className="mt-4 w-[185px]"
                 />
-                <figcaption className="text-center">
+                <figcaption className="mt-10 text-center">
                   <p className="text-xl tracking-[-0.5px]" style={{ fontFamily: displayFont, fontWeight: 700 }}>
                     {title}
                   </p>

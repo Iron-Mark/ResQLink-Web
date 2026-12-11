@@ -10,24 +10,24 @@ export function AnswerSection() {
   const answer = dark ? "text-[#c5d0e4]" : "text-[#5c574e]";
 
   return (
-    <section id="answers" className="mx-auto mt-16 w-full max-w-6xl">
+    <section id="faq" className="mx-auto w-full max-w-6xl scroll-mt-20">
       <h2
         className="text-4xl tracking-tight"
         style={{ fontFamily: displayFont, fontWeight: 600, color: dark ? "#f4f7ff" : "#0033ad" }}
       >
-        Answers
+        FAQ
       </h2>
-      <Accordion type="single" collapsible className={`mt-8 border-t ${rule}`}>
+      <Accordion type="single" collapsible className={`mt-6 border-t ${rule}`}>
         {PUBLIC_ANSWERS.map((item) => (
           <AccordionItem key={item.question} value={item.question} className={rule}>
             <AccordionTrigger
-              className={`py-5 text-base hover:no-underline ${question}`}
+              className={`rounded-none py-5 text-base hover:no-underline ${question}`}
               style={{ fontFamily: bodyFont }}
             >
               {item.question}
             </AccordionTrigger>
             <AccordionContent
-              className={`pb-5 text-sm leading-relaxed ${answer}`}
+              className={`pb-6 text-sm leading-relaxed sm:text-[0.9375rem] sm:leading-7 ${answer}`}
               style={{ fontFamily: bodyFont }}
             >
               {item.answer}

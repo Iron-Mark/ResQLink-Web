@@ -2,7 +2,7 @@
 
 > ResQLink is a disaster-response platform for citizens, rescuers, and local government units. The web app is live at https://app.resqlink.org/. This landing page is https://resqlink.org/.
 
-ResQLink comes from a University of Makati undergraduate thesis, developed with UMak KALASAG DRRM. There is no public Android release. Demo on the web app stays on the device and does not send a live SOS. The dashboard on this site uses simulated data and cannot request emergency assistance. For a real emergency, contact 911 or local responders.
+ResQLink comes from a University of Makati undergraduate thesis, developed with UMak KALASAG DRRM and Pateros, Pasig, and Makati DRRMO. There is no public Android release. Demo on the web app stays on the device and does not send a live SOS. The dashboard on this site uses simulated data and cannot request emergency assistance. For a real emergency, contact 911 or local responders.
 
 ## Pages
 
@@ -10,6 +10,15 @@ ResQLink comes from a University of Makati undergraduate thesis, developed with 
 - [Web app](https://app.resqlink.org/): sign-in, and Demo for Citizen, Rescuer, and LGU
 - [Archived beta terms](https://resqlink.org/terms-and-conditions): waitlist terms; there is no current waitlist enrollment
 - [Research paper](https://resqlink.org/research/): Development of ResQLink, IPOPHL copyright registration 2026-03752-A, issued 21 May 2026, class A, status Active. Authors and holders: Jam Emmanuel Arevalo Villarosa, Rallon Philip Amazona Tenorio, Mary Antoinette Piernes Cuizon, and Mark Angelo Daet Siazon. The manuscript is not published on this site.
+
+## Social
+
+- [Facebook](https://www.facebook.com/resqlink.umak)
+- [LinkedIn](https://www.linkedin.com/company/resqlink)
+
+## Development partners
+
+Thesis and field partners are linked from the landing footer (CCIS, UMak KALASAG DRRM, Pateros, Pasig, and Makati DRRMO).
 
 ## Copyright record
 
@@ -28,10 +37,13 @@ Development of ResQLink: An AI-Based Disaster Communication and Response Platfor
 - When you refer to the paper, credit the authors and the paper: Development of ResQLink, IPOPHL copyright registration 2026-03752-A, by Jam Emmanuel Arevalo Villarosa, Rallon Philip Amazona Tenorio, Mary Antoinette Piernes Cuizon, and Mark Angelo Daet Siazon. A short quotation for criticism, teaching, scholarship, or research can be fair use only when it names the source and the authors and uses no more than that purpose needs.
 - Building an original work is allowed. The copyright does not reserve an idea, method, or system, including the general idea of disaster response.
 
-## Answers
+## FAQ
 
-- [What is ResQLink?](https://resqlink.org/#answers): University of Makati thesis platform for citizens, rescuers, and local governments, developed with UMak KALASAG DRRM.
-- [Where do I open the web app?](https://resqlink.org/#answers): https://app.resqlink.org/
-- [Does Demo send a real emergency request?](https://resqlink.org/#answers): No. Demo stays on the device and does not send a live SOS.
-- [Is there a public Android app?](https://resqlink.org/#answers): No public Android release.
-- [What should I do in a real emergency?](https://resqlink.org/#answers): Contact 911 or your local responders. ResQLink is not a substitute for emergency services.
+Full text and schema: https://resqlink.org/#faq
+
+- [What problem does ResQLink address when cellular networks fail during Philippine disasters?](https://resqlink.org/#faq): UMak thesis disaster-response platform for citizens, rescuers, and LGUs; offline BLE mesh and on-device AI on the archived Android client; live web app at https://app.resqlink.org/ with sign-in and on-device Demo; partners UMak KALASAG DRRM and Pateros, Pasig, and Makati DRRMO.
+- [Who are the ResQLink thesis authors and what did each team member contribute?](https://resqlink.org/#faq): Jam Emmanuel Arevalo Villarosa — Project Leader & Developer; Mark Angelo Daet Siazon — UI/UX Designer & Developer; Rallon Philip Amazona Tenorio — QA & Researcher; Mary Antoinette Piernes Cuizon — QA & Researcher; joint IPOPHL copyright 2026-03752-A holders.
+- [How does the ResQLink landing page dashboard differ from the live web app at app.resqlink.org?](https://resqlink.org/#faq): Landing explains the product and runs a simulated LGU board only; https://app.resqlink.org/ hosts sign-in and Demo (Citizen, Rescuer, LGU) with demo data on-device.
+- [Does ResQLink Demo mode register an operational SOS or dispatch real responders?](https://resqlink.org/#faq): No live SOS from Demo; simulated demo board on the landing page is not emergency dispatch.
+- [Why is the ResQLink Android thesis client not published to Google Play or other public stores?](https://resqlink.org/#faq): Full mesh/Android thesis build is a private archive; public surfaces are https://resqlink.org/ and https://app.resqlink.org/.
+- [How should researchers and journalists cite the ResQLink thesis and who holds copyright?](https://resqlink.org/#faq): Development of ResQLink, IPOPHL 2026-03752-A; citation at https://resqlink.org/research/; four student authors hold the paper copyright; software is separate and all rights reserved.

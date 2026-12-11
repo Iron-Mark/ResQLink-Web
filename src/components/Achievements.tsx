@@ -4,25 +4,29 @@ import infoTechLogo from "../assets/infotechlogo.png";
 
 export default function AchievementSection() {
   return (
-    <div className="relative overflow-hidden bg-black" style={{ height: "clamp(14rem, 22vw, 32rem)" }}>
-      <div className="absolute inset-0 flex">
-        <img className="h-full w-1/2 object-cover" style={{ objectPosition: "center 67%" }} src={photo1} alt="" />
+    <section className="relative isolate overflow-hidden bg-black">
+      <div className="pointer-events-none absolute inset-0 flex" aria-hidden>
+        <img
+          className="h-full w-1/2 object-cover"
+          style={{ objectPosition: "center 67%" }}
+          src={photo1}
+          alt=""
+        />
         <img className="h-full w-1/2 object-cover object-center" src={photo2} alt="" />
       </div>
-      <div className="absolute inset-0 bg-black/55" />
-      <div className="relative z-10 flex h-full w-full flex-col items-center justify-center gap-2 px-4 sm:gap-3">
+      <div className="pointer-events-none absolute inset-0 bg-black/55" aria-hidden />
+      <div className="relative z-10 flex w-full flex-col items-center justify-center gap-5 px-6 py-10 sm:gap-6 sm:px-10 sm:py-12 md:gap-8 md:px-12 md:py-14 min-h-[12rem] sm:min-h-[14rem] md:min-h-[16rem]">
         <img
           src={infoTechLogo}
-          className="h-auto w-full max-w-[160px] object-contain object-center sm:max-w-[220px] md:max-w-[280px]"
+          className="h-auto w-auto max-w-[min(100%,10rem)] shrink-0 object-contain object-center sm:max-w-[min(100%,13.75rem)] md:max-w-[min(100%,17.5rem)]"
           alt="InfoTech logo"
         />
-        <span
-          className="max-w-xs bg-clip-text text-center text-sm font-bold text-transparent sm:max-w-sm sm:text-base md:max-w-none md:text-lg"
-          style={{ backgroundImage: "linear-gradient(to right, #fefdf5, #e0eaff)" }}
+        <p
+          className="max-w-[min(100%,22rem)] px-2 text-center text-sm leading-relaxed font-bold text-pretty text-[#e8eeff] sm:max-w-md sm:text-base md:max-w-xl md:text-lg md:leading-snug"
         >
           Android App Development: Productivity Champion
-        </span>
+        </p>
       </div>
-    </div>
+    </section>
   );
 }

@@ -5,6 +5,7 @@ import { inject } from "@vercel/analytics";
 import App from "./App.tsx";
 import "./index.css";
 import TermsAndConditions from "./pages/terms-and-conditions.tsx";
+import { WebAppModalProvider } from "./context/WebAppModalContext.tsx";
 
 const router = createBrowserRouter([
   {
@@ -20,5 +21,7 @@ const router = createBrowserRouter([
 inject();
 
 createRoot(document.getElementById("root")!).render(
-  <RouterProvider router={router} />
+  <WebAppModalProvider>
+    <RouterProvider router={router} />
+  </WebAppModalProvider>
 );

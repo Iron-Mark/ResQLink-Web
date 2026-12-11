@@ -1,6 +1,7 @@
 import { ArrowUpRight, FlaskConical, Shield } from "lucide-react";
-import { AVAILABILITY, WEB_APP_URL } from "../utils/availability";
+import { AVAILABILITY } from "../utils/availability";
 import { bodyFont, displayFont } from "./landing/frame";
+import { WebAppLink } from "./WebAppLink";
 
 function FlutterMark({ className }: { className?: string }) {
   return (
@@ -27,13 +28,16 @@ function AndroidMark({ className }: { className?: string }) {
 const notes = [
   [FlutterMark, "Web app", "Sign in for response, or open Demo for Citizen, Rescuer, and LGU."],
   [FlaskConical, "Demo", "Demo stays on the device and does not send a live SOS."],
-  [AndroidMark, "Android", `The thesis client is private. ${AVAILABILITY.androidDetail}`],
+  [AndroidMark, AVAILABILITY.android, `The thesis client is private. ${AVAILABILITY.androidDetail}`],
   [Shield, "Emergency", "Contact 911 or your local responders. ResQLink is not a substitute."],
 ] as const;
 
 export function AppAvailabilitySection() {
   return (
-    <section id="availability" className="cta-band relative isolate overflow-hidden bg-[#0e131b] text-[#f6f7f9]">
+    <section
+      id="availability"
+      className="cta-band relative isolate scroll-mt-20 overflow-hidden bg-[#0e131b] text-[#f6f7f9]"
+    >
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div
           style={{
@@ -89,7 +93,9 @@ export function AppAvailabilitySection() {
               color: "#E0EAFF",
             }}
           >
-            Ready to Transform Disaster Response?
+            Ready to Transform
+            <br />
+            <span style={{ fontStyle: "italic", fontWeight: 700, color: "#FFE2E0" }}>Disaster Response?</span>
           </h2>
           <p
             style={{
@@ -102,65 +108,30 @@ export function AppAvailabilitySection() {
           >
             {AVAILABILITY.online} {AVAILABILITY.demo}
           </p>
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-            <a
-              href={WEB_APP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center bg-[#0033ad]"
-              style={{
-                gap: 8,
-                padding: "16px 24px",
-                minHeight: 56,
-                fontFamily: bodyFont,
-                fontWeight: 500,
-                fontSize: 16,
-                lineHeight: "21px",
-                letterSpacing: "-0.05em",
-                color: "#F6F7F9",
-                textTransform: "uppercase",
-              }}
-            >
-              Explore the Platform
-              <ArrowUpRight className="size-6" aria-hidden />
-            </a>
-            <a
-              href="#dashboard"
-              className="inline-flex items-center justify-center border border-[#f6f7f9]"
-              style={{
-                padding: "16px 24px",
-                minHeight: 48,
-                fontFamily: bodyFont,
-                fontWeight: 500,
-                fontSize: 12,
-                lineHeight: "16px",
-                letterSpacing: "-0.05em",
-                color: "#F6F7F9",
-                textTransform: "uppercase",
-              }}
-            >
-              Explore Simulated Demo
-            </a>
-          </div>
+          <WebAppLink
+            className="inline-flex cursor-pointer items-center justify-center bg-[#0033ad] transition-colors hover:bg-[#00268a]"
+            style={{
+              gap: 8,
+              padding: "16px 24px",
+              minHeight: 56,
+              fontFamily: bodyFont,
+              fontWeight: 500,
+              fontSize: 16,
+              lineHeight: "21px",
+              letterSpacing: "-0.05em",
+              color: "#F6F7F9",
+              textTransform: "uppercase",
+            }}
+          >
+            Open Web App
+            <ArrowUpRight className="size-6" aria-hidden />
+          </WebAppLink>
         </div>
 
         <ul className="flex w-full max-w-[400px] flex-col" style={{ gap: 24 }}>
-          <li
-            style={{
-              fontFamily: bodyFont,
-              fontWeight: 500,
-              fontSize: 10,
-              lineHeight: "13px",
-              letterSpacing: "0.04em",
-              textTransform: "uppercase",
-              color: "#FFE2E0",
-            }}
-          >
-            {AVAILABILITY.android}
-          </li>
           {notes.map(([Icon, title, body]) => (
             <li key={title} className="flex items-center" style={{ gap: 12 }}>
-              <span className="flex size-9 shrink-0 items-center justify-center border border-[#e0eaff] bg-[#041125] text-[#97b6f7]">
+              <span className="flex size-9 shrink-0 items-center justify-center text-[#97b6f7]">
                 <Icon className="size-6" />
               </span>
               <span className="min-w-0" style={{ width: 270 }}>

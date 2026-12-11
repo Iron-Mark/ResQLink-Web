@@ -2,13 +2,6 @@ import resqLinkLogo from "../assets/logos/resqlink-android-icon-adaptive.png";
 import { usePageTheme } from "../context/PageTheme";
 import { Display, PhoneShot, SerifAccent, displayFont, numberFont } from "./landing/frame";
 
-const modules = [
-  ["AI Engine", "On device"],
-  ["Mesh Network", "Standby"],
-  ["Triage Queue", "Simulated"],
-  ["Coverage", "NCR"],
-];
-
 const features = [
   {
     number: "01",
@@ -46,43 +39,10 @@ const featureBezel = {
 export function FeaturesShowcase() {
   const { dark } = usePageTheme();
   const ink = dark ? "text-[#f6f7f9]" : "text-[#191f29]";
-  const muted = dark ? "text-[#97a6bf]" : "text-[#5c6b84]";
   return (
-    <section id="features" className={`px-4 py-8 sm:px-6 ${dark ? "bg-[#0e131b]" : "bg-[#f4f7fb]"}`}>
-      <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1.6fr_0.8fr]">
-        <div>
-          <img
-            src="/landing/flood-map.png"
-            alt="ResQFlood map preview of southern Luzon. Not a live incident board."
-            className="w-full"
-          />
-          <p className={`mt-2 text-xs ${muted}`}>Not a live incident board.</p>
-        </div>
-        <div className="flex flex-col justify-center">
-          <p className={`text-sm leading-relaxed ${dark ? "text-[#c5d0e4]" : "text-[#3d4a63]"}`}>
-            ResQLink is a multi-hazard coordination platform that uses AI to
-            triage reports and BLE mesh to connect the disconnected. Designed
-            for Philippine disaster resilience.
-          </p>
-          <p className={`mt-6 text-[11px] font-medium tracking-[0.18em] uppercase ${muted}`}>
-            Product modules
-          </p>
-          <ul className="mt-4 space-y-3">
-            {modules.map(([name, state]) => (
-              <li key={name} className="flex items-center justify-between text-sm">
-                <span className={`flex items-center gap-2 ${dark ? "text-[#f6f7f9]" : "text-[#1a1814]"}`}>
-                  <span className="h-2 w-2 rounded-sm bg-[#e72218]" />
-                  {name}
-                </span>
-                <span className={muted}>{state}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
+    <section id="features" className={dark ? "bg-[#0e131b]" : "bg-[#f4f7fb]"}>
       <div
-        className="-mx-4 mt-16 px-4 py-12 sm:-mx-6 sm:px-6 lg:py-16"
+        className="px-4 py-12 sm:px-6 lg:py-16"
         style={{
           background: dark
             ? "linear-gradient(180deg, #0e131b 0%, #121a2e 27.4%)"
@@ -90,11 +50,11 @@ export function FeaturesShowcase() {
         }}
       >
         <div className="relative isolate mx-auto max-w-6xl">
-          <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
-            <Display tone={dark ? "light" : "ink"} className="feature-display max-w-[641px] tracking-[-0.025em]">
+          <div className="flex max-w-[641px] flex-col items-start gap-4">
+            <Display tone={dark ? "light" : "ink"} className="feature-display tracking-[-0.025em]">
               Every Feature Designed <SerifAccent tone={dark ? "light" : "ink"}>to Save Lives</SerifAccent>
             </Display>
-            <p className={`max-w-[395px] text-xs leading-4 ${ink}`}>
+            <p className={`text-xs leading-4 ${ink}`}>
               Smart, resilient, and reliable — built with mesh networking and
               AI-powered decision making.
             </p>
@@ -134,7 +94,7 @@ export function FeaturesShowcase() {
                     style={{ top: 72, right: "-10%", width: "42%", aspectRatio: "157.46 / 341.17", transform: "rotate(15deg)" }}
                   />
                   <div className="relative z-10 flex h-[59px] items-center justify-between">
-                    <img src={resqLinkLogo} alt="" className="h-8 w-8 rounded-[6px]" />
+                    <img src={resqLinkLogo} alt="" className="h-8 w-8" />
                     <span className={`text-[40px] leading-[59px] ${ink}`} style={{ fontFamily: numberFont }}>
                       {feature.number}
                     </span>
