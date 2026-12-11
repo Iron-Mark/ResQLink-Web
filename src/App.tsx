@@ -11,173 +11,282 @@ import AchievementSection from "./components/Achievements";
 import { useEffect } from "react";
 import { updateSEO, DEFAULT_SEO } from "./utils/seo";
 import { DemoModeProvider } from "./context/DemoModeContext";
+import { PageThemeProvider, usePageTheme } from "./context/PageTheme";
+import { WebAppLink } from "./components/WebAppLink";
+import { APP_AUTHORS } from "./content/app-authors";
+import { FOOTER_DISCOVER_LINKS, FOOTER_LEGAL_LINKS, FOOTER_NAV_COLUMNS } from "./content/footer-nav";
+import { SITE_ORIGIN } from "./content/discoverability";
+import { FooterAuthorLink } from "./components/FooterAuthorLink";
+import { FaqStructuredData } from "./components/FaqStructuredData";
+import { FooterStructuredData } from "./components/FooterStructuredData";
+import { FooterThesisBlurb } from "./components/FooterThesisBlurb";
+import { footerColumnHeadingStyle, footerLinkStyle } from "./components/footer-styles";
+import { WEB_APP_URL } from "./utils/availability";
+import { BookOpen, Facebook, Linkedin, type LucideIcon } from "lucide-react";
+import { bodyFont, BrandWordmark } from "./components/landing/frame";
+
+function footerDiscoverIcon(label: string): LucideIcon {
+  if (label.startsWith("Facebook")) return Facebook;
+  if (label.startsWith("LinkedIn")) return Linkedin;
+  return BookOpen;
+}
+
+function Landing() {
+  const { dark } = usePageTheme();
+  useEffect(() => {
+    const scrollToHash = () => {
+      const id = window.location.hash.replace(/^#/, "");
+      if (!id) return;
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    const frame = requestAnimationFrame(scrollToHash);
+    window.addEventListener("hashchange", scrollToHash);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", scrollToHash);
+    };
+  }, []);
+
+  return (
+    <div
+      className={`w-full overflow-x-hidden transition-[background-color,color] duration-300 ease-out ${dark ? "bg-[#0e131b] text-[#f6f7f9]" : "bg-[#f4f7fb] text-[#1a1814]"}`}
+      style={{ fontFamily: bodyFont }}
+    >
+        <FaqStructuredData />
+        <Navigation />
+        <HeroSection />
+        <FeaturesShowcase />
+        <AITriageFlow />
+        <PlatformOverview />
+        <DashboardPreview />
+
+        <section
+          id="impact"
+          className={`transition-[background-color] duration-300 ease-out ${dark ? "bg-[#0e131b]" : "bg-[#f4f7fb]"}`}
+        >
+          <SDGSection />
+          <AchievementSection />
+          <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:py-20">
+            <AnswerSection />
+          </div>
+        </section>
+
+        <AppAvailabilitySection />
+
+        <footer
+          id="contact"
+          role="contentinfo"
+          className={`footer-band relative isolate overflow-hidden transition-[background-color] duration-300 ease-out ${dark ? "bg-[#0e131b]" : "bg-[#f6f7f9]"}`}
+        >
+          <FooterStructuredData />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute top-0 left-0 w-full"
+            style={{
+              height: 1080,
+              backgroundImage: "url(/landing/footer-dot.svg?v=2)",
+              backgroundSize: "9px 9px",
+              opacity: dark ? 0.16 : 0.6,
+            }}
+          />
+          <div aria-hidden className="pointer-events-none absolute inset-0" style={{ opacity: dark ? 0.4 : 0.7 }}>
+            {[
+              { x: 54, y: -80, w: 171.73069763183594, h: 238.20892333984375, src: "/landing/footer-glow.svg", svgW: 971.731, svgH: 1038.21, cx: 485.865, cy: 519.104 },
+              { x: 505.730712890625, y: -80, w: 171.73069763183594, h: 238.20892333984375, src: "/landing/footer-glow.svg", svgW: 971.731, svgH: 1038.21, cx: 485.865, cy: 519.104 },
+              { x: 957.46142578125, y: -80, w: 171.73069763183594, h: 238.20892333984375, src: "/landing/footer-glow.svg", svgW: 971.731, svgH: 1038.21, cx: 485.865, cy: 519.104 },
+              { x: 312, y: 96, w: 171.54029846191406, h: 238, src: "/landing/footer-glow-red.svg", svgW: 971.54, svgH: 1038, cx: 485.77, cy: 519 },
+              { x: 763.2298583984375, y: 96, w: 171.54029846191406, h: 238, src: "/landing/footer-glow-red.svg", svgW: 971.54, svgH: 1038, cx: 485.77, cy: 519 },
+              { x: 1214.459716796875, y: 96, w: 171.54029846191406, h: 238, src: "/landing/footer-glow-red.svg", svgW: 971.54, svgH: 1038, cx: 485.77, cy: 519 },
+            ].map((glow) => (
+              <img
+                key={`${glow.x}-${glow.y}`}
+                src={glow.src}
+                alt=""
+                width={glow.svgW}
+                height={glow.svgH}
+                style={{
+                  position: "absolute",
+                  left: glow.x + glow.w / 2 - glow.cx,
+                  top: glow.y + glow.h / 2 - glow.cy,
+                  width: glow.svgW,
+                  height: glow.svgH,
+                  maxWidth: "none",
+                }}
+              />
+            ))}
+          </div>
+          <div className="relative z-10 mx-auto flex w-full max-w-[1166px] flex-col gap-2">
+            <div className="flex w-full flex-col items-start justify-between gap-8 lg:flex-row lg:gap-12">
+            <div
+              className="footer-brand flex w-full max-w-[300px] flex-col items-start gap-4"
+              itemScope
+              itemType="https://schema.org/Organization"
+            >
+              <meta itemProp="name" content="ResQLink" />
+              <link itemProp="url" href={SITE_ORIGIN} />
+              <a href="/" className="flex items-center no-underline" style={{ gap: 8 }} aria-label="ResQLink">
+                <span className="flex items-center" style={{ gap: 6 }}>
+                  <span
+                    className="relative block shrink-0 overflow-hidden"
+                    style={{ width: 28, height: 28 }}
+                  >
+                    <img src="/landing/footer-logo-bg.png" alt="" className="absolute inset-0 h-full w-full object-cover" />
+                    <img
+                      src="/landing/footer-logo-mark.png"
+                      alt="ResQLink"
+                      style={{
+                        position: "absolute",
+                        width: 22.213,
+                        height: 23.517,
+                        left: 2.894,
+                        top: 1.271,
+                        objectFit: "contain",
+                      }}
+                    />
+                  </span>
+                  <BrandWordmark size={20} dark={dark} />
+                </span>
+                <span
+                  style={{
+                    border: "0.5px solid",
+                    borderColor: dark ? "#c5d0e4" : "#3d495c",
+                    padding: 4,
+                    fontFamily: bodyFont,
+                    fontWeight: 300,
+                    fontSize: 10,
+                    letterSpacing: "-0.5px",
+                    lineHeight: "normal",
+                    color: dark ? "#c5d0e4" : "#3d495c",
+                  }}
+                >
+                  BETA
+                </span>
+              </a>
+              <FooterThesisBlurb dark={dark} />
+            </div>
+            <div className="footer-columns flex w-full min-w-0 flex-col gap-6 sm:flex-row sm:flex-wrap sm:gap-8 lg:flex-1 lg:flex-nowrap lg:justify-between lg:gap-6">
+              {FOOTER_NAV_COLUMNS.map((column) => (
+                <nav
+                  key={column.title}
+                  aria-label={column.title}
+                  className="flex flex-col items-start gap-2.5"
+                >
+                  <h2
+                    className={dark ? "text-[#f6f7f9]" : "text-[#191f29]"}
+                    style={footerColumnHeadingStyle}
+                  >
+                    {column.title}
+                  </h2>
+                  <ul className="m-0 flex list-none flex-col items-start gap-1.5 p-0">
+                    {column.items.map(({ label, href }) => (
+                      <li key={label}>
+                        {href === WEB_APP_URL ? (
+                          <WebAppLink
+                            className="cursor-pointer hover:underline"
+                            style={footerLinkStyle(dark)}
+                          >
+                            {label}
+                          </WebAppLink>
+                        ) : (
+                          <a
+                            href={href}
+                            {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                            className="cursor-pointer hover:underline"
+                            style={footerLinkStyle(dark)}
+                          >
+                            {label}
+                          </a>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ))}
+              <nav aria-label="Discover" className="flex flex-col items-start gap-2.5">
+                <h2
+                  className={dark ? "text-[#f6f7f9]" : "text-[#191f29]"}
+                  style={footerColumnHeadingStyle}
+                >
+                  Discover
+                </h2>
+                <ul className="m-0 flex list-none flex-col items-start gap-1.5 p-0">
+                  {FOOTER_DISCOVER_LINKS.map(({ label, href }) => {
+                    const Icon = footerDiscoverIcon(label);
+                    const rel = label.startsWith("Facebook") || label.startsWith("LinkedIn")
+                      ? "me noopener noreferrer"
+                      : "noopener noreferrer";
+                    return (
+                      <li key={label}>
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel={rel}
+                          className="inline-flex cursor-pointer items-center gap-1.5 hover:underline"
+                          style={footerLinkStyle(dark)}
+                        >
+                          <Icon className="size-3 shrink-0" aria-hidden />
+                          {label}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+              <nav aria-label="ResQLink Authors" className="flex flex-col items-start gap-2.5">
+                <h2
+                  className={dark ? "text-[#f6f7f9]" : "text-[#191f29]"}
+                  style={footerColumnHeadingStyle}
+                >
+                  ResQLink Authors
+                </h2>
+                <ul className="m-0 flex list-none flex-col items-start gap-1.5 p-0">
+                  {APP_AUTHORS.map((author) => (
+                    <li key={author.surname} itemScope itemType="https://schema.org/Person">
+                      <meta itemProp="name" content={author.surname} />
+                      <meta itemProp="jobTitle" content={author.role} />
+                      <FooterAuthorLink author={author} dark={dark} />
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+            </div>
+            <nav
+              aria-label="Legal"
+              className={`flex w-full flex-row flex-wrap items-center justify-center gap-x-3 gap-y-0.5 border-t pt-2 text-center ${
+                dark ? "border-[#2a3348]" : "border-[#d5deea]"
+              }`}
+            >
+              <ul className="m-0 flex list-none flex-row flex-wrap items-center justify-center gap-x-3 gap-y-0.5 p-0">
+                {FOOTER_LEGAL_LINKS.map(({ label, href }) => (
+                  <li key={label}>
+                    <a href={href} className="cursor-pointer hover:underline" style={footerLinkStyle(dark)}>
+                      {label}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <small className="text-[10px]" style={{ ...footerLinkStyle(dark), color: dark ? "#9aabc4" : "#5c6b84" }}>
+                    © 2024-2026 ResQLink
+                  </small>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </footer>
+      </div>
+  );
+}
 
 export default function App() {
   useEffect(() => {
-    // Update SEO for home page
     updateSEO(DEFAULT_SEO.home);
   }, []);
   return (
     <DemoModeProvider>
-    <div className="w-full overflow-x-hidden">
-      <Navigation />
-
-      {/* Hero Section */}
-      <HeroSection />
-
-      <AchievementSection />
-
-      {/* Features Section */}
-      <FeaturesShowcase />
-
-      {/* AI Triage Flow */}
-      <AITriageFlow />
-
-      {/* Standalone demonstration: scenario data only, no backend. */}
-      <DashboardPreview />
-
-      {/* Platform Overview */}
-      <section id="platforms">
-        <PlatformOverview />
-      </section>
-
-      {/* SDG Section */}
-      <section id="sdg">
-        <SDGSection />
-      </section>
-
-      <AppAvailabilitySection />
-
-      <AnswerSection />
-
-      {/* Contact Section */}
-      <section
-        id="contact"
-        className="py-32 bg-linear-to-br from-[#0a0a08] via-[#161613] to-[#1a1a17] relative"
-      >
-        {/* Background decorations */}
-        <div className="absolute top-0 left-1/3 w-96 h-96 bg-linear-to-r from-blue-500/10 to-purple-500/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 right-1/3 w-96 h-96 bg-linear-to-r from-red-500/10 to-orange-500/10 rounded-full blur-3xl"></div>
-
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-5xl md:text-6xl font-bold text-[#fefdf5] mb-8 tracking-tight">
-            <span className="bg-linear-to-r from-[#fefdf5] to-[#e0eaff] bg-clip-text text-transparent">
-              Get Started Today
-            </span>
-          </h2>
-          <p className="text-xl text-[#e0eaff]/70 mb-16 max-w-3xl mx-auto leading-relaxed">
-            Partner with us to build resilient disaster response capabilities
-            for your community
-          </p>
-
-          <div className="bg-linear-to-br from-[#161613]/80 to-[#0a0a08]/60 backdrop-blur-md border border-[#e0eaff]/20 rounded-3xl shadow-2xl p-12">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-              <div className="group">
-                <div className="bg-linear-to-r from-red-500 to-red-600 p-4 rounded-2xl w-fit mx-auto mb-6 shadow-xl group-hover:scale-110 transition-transform duration-300">
-                  <svg
-                    className="h-8 w-8 text-white"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                    />
-                  </svg>
-                </div>
-                <h3 className="text-2xl font-bold text-[#fefdf5] mb-3 group-hover:text-[#e0eaff] transition-colors duration-300">
-                  Emergency Hotline
-                </h3>
-                <p className="text-4xl font-bold text-red-400 mb-2">911</p>
-                <p className="text-[#e0eaff]/60">Available 24/7</p>
-              </div>
-
-              <div className="group">
-                <div className="bg-linear-to-r from-blue-500 to-blue-600 p-4 rounded-2xl w-fit mx-auto mb-6 shadow-xl group-hover:scale-110 transition-transform duration-300">
-                  <svg
-                    className="h-8 w-8 text-white"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                    />
-                  </svg>
-                </div>
-                <h3 className="text-2xl font-bold text-[#fefdf5] mb-3 group-hover:text-[#e0eaff] transition-colors duration-300">
-                  Technical Support
-                </h3>
-                <p className="text-blue-400 hover:text-blue-300 transition-colors duration-300 cursor-pointer font-medium">
-                  jvillarosa.a12240987@umak.edu.ph
-                </p>
-                <p className="text-[#e0eaff]/60">Project Manager</p>
-              </div>
-
-              <div className="group">
-                <div className="bg-linear-to-r from-purple-500 to-purple-600 p-4 rounded-2xl w-fit mx-auto mb-6 shadow-xl group-hover:scale-110 transition-transform duration-300">
-                  <svg
-                    className="h-8 w-8 text-white"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-                    />
-                  </svg>
-                </div>
-                <h3 className="text-2xl font-bold text-[#fefdf5] mb-3 group-hover:text-[#e0eaff] transition-colors duration-300">
-                  Partnership Inquiries
-                </h3>
-                <p className="text-purple-400 hover:text-purple-300 transition-colors duration-300 cursor-pointer font-medium">
-                  mcuizon.a12241782@umak.edu.ph
-                </p>
-                <p className="text-[#e0eaff]/60">For LGUs and organizations</p>
-              </div>
-            </div>
-
-            <div className="border-t border-[#e0eaff]/20 pt-8">
-              <p className="text-[#e0eaff]/70 mb-6 leading-relaxed text-lg">
-                ResQLink is developed for our Undergraduate Thesis, under the
-                <a
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  href="https://www.umak.edu.ph/academics/college/ccis/"
-                  className="text-green-400 font-bold"
-                >
-                  {" "}
-                  College of Computing and Information Sciences
-                </a>
-                , at the University of Makati. In partnership with{" "}
-                <strong>UMak KALASAG DRRM</strong>.
-              </p>
-              <div className="flex flex-wrap justify-center gap-6 text-[#e0eaff]/50">
-                <span>© 2026 ResQLink Platform</span>
-                <span className="hover:text-[#e0eaff]/70 transition-colors duration-300 cursor-pointer">
-                  Privacy Policy
-                </span>
-                <a href="/terms-and-conditions" className="hover:text-[#e0eaff]/70 transition-colors duration-300">
-                  Archived Beta Terms
-                </a>
-                <span className="hover:text-[#e0eaff]/70 transition-colors duration-300 cursor-pointer">
-                  Data Security
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
+      <PageThemeProvider>
+        <Landing />
+      </PageThemeProvider>
     </DemoModeProvider>
   );
 }

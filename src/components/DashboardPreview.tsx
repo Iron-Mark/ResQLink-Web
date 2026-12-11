@@ -21,6 +21,10 @@ import {
   Building2,
 } from "lucide-react";
 import { useDemoMode } from "../context/DemoModeContext";
+import { usePageTheme } from "../context/PageTheme";
+import { WEB_APP_URL } from "../utils/availability";
+import { bodyFont, displayFont, numberFont } from "./landing/frame";
+import { WebAppLink } from "./WebAppLink";
 import {
   useScenarioPlayback,
   formatAgeLabel,
@@ -88,6 +92,80 @@ const MOCK_EVAC_CENTERS = [
 
 // ── Sub-components ─────────────────────────────────────────────────────────────
 
+function SimulatedDemoCta({
+  dark,
+  onStart,
+}: {
+  dark: boolean;
+  onStart: () => void;
+}) {
+  const disclaimerId = "simulated-demo-disclaimer";
+
+  return (
+    <div
+      className={`mx-auto mt-12 flex max-w-6xl flex-col gap-6 border px-6 py-8 sm:px-10 sm:py-9 lg:flex-row lg:items-center lg:justify-between lg:gap-10 ${
+        dark ? "border-[#3d4d6b] bg-[#121a2e]" : "border-[#191f29] bg-[#e8efff]"
+      }`}
+      style={{ borderLeftWidth: 4, borderLeftColor: dark ? "#d4a84b" : "#c98512" }}
+    >
+      <div className="min-w-0 flex-1 text-left">
+        <p
+          className={`mb-3 inline-flex items-center gap-2 text-[10px] font-medium tracking-[0.14em] uppercase ${
+            dark ? "text-[#f3dfa8]" : "text-[#6b4a0a]"
+          }`}
+          style={{ fontFamily: bodyFont }}
+        >
+          <FlaskConical className="size-3.5 shrink-0" aria-hidden />
+          Simulation · LGU command board
+        </p>
+        <h3
+          className={`text-2xl leading-tight tracking-[-0.02em] sm:text-[28px] ${
+            dark ? "text-[#f4f7ff]" : "text-[#0033ad]"
+          }`}
+          style={{ fontFamily: displayFont, fontWeight: 700 }}
+        >
+          Simulated LGU command board
+        </h3>
+        <p
+          id={disclaimerId}
+          className={`mt-2 max-w-xl text-sm leading-relaxed ${
+            dark ? "text-[#c5d0e4]" : "text-[#191f29]"
+          }`}
+          style={{ fontFamily: bodyFont }}
+        >
+          Scenario data only, no live dispatch. Replay a typhoon-response scenario
+          on a full-screen dashboard — fictitious incidents for education, not
+          operational emergency traffic.
+        </p>
+      </div>
+      <div className="flex shrink-0 flex-col items-stretch gap-2 sm:items-start lg:items-stretch">
+        <button
+          type="button"
+          onClick={onStart}
+          aria-describedby={disclaimerId}
+          className={`inline-flex cursor-pointer items-center justify-center gap-2 px-6 py-3 text-sm font-medium uppercase tracking-wide transition-colors ${
+            dark
+              ? "border border-[#97b6f7] bg-[#0033ad] text-[#f6f7f9] hover:bg-[#00268a]"
+              : "border border-[#00268a] bg-[#0033ad] text-white hover:bg-[#00268a]"
+          }`}
+          style={{ fontFamily: bodyFont }}
+        >
+          <FlaskConical className="size-4 shrink-0" aria-hidden />
+          Start Simulated Demo
+        </button>
+        <p
+          className={`text-[10px] tracking-wide uppercase ${
+            dark ? "text-[#6b7a94]" : "text-[#5c6b82]"
+          }`}
+          style={{ fontFamily: bodyFont }}
+        >
+          Full-screen preview · Esc to exit
+        </p>
+      </div>
+    </div>
+  );
+}
+
 /** Status shape indicator matching the real app's WCAG 1.4.1 shape system */
 const StatusShape = ({ status }: { status: string }) => {
   if (status === "Available")
@@ -107,7 +185,7 @@ const StatusShape = ({ status }: { status: string }) => {
       />
     );
   // Off Duty — square
-  return <div className="w-2.5 h-2.5 rounded-sm bg-[#e0eaff]/25 shrink-0" />;
+  return <div className="w-2.5 h-2.5 bg-[#e0eaff]/25 shrink-0" />;
 };
 
 const getSeverityColor = (severity: IncidentSeverity | string) => {
@@ -142,15 +220,55 @@ const getStatusIcon = (status: IncidentStatus | string) => {
 export function DashboardPreview() {
   const [activeTab, setActiveTab] = useState<ActiveTab>("command");
   const [expandedIncidentId, setExpandedIncidentId] = useState<string | null>(null);
+  const [boardOpen, setBoardOpen] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
-  const { isDemoActive, toggleDemo } = useDemoMode();
+  const { isDemoActive, toggleDemo, activateDemo, deactivateDemo } = useDemoMode();
+  const { dark } = usePageTheme();
 
-  // Scroll section into view and switch to Command tab when demo activates
-  useEffect(() => {
-    if (isDemoActive) {
-      setActiveTab("command");
-      sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const openBoard = (options?: { startDemo?: boolean }) => {
+    setBoardOpen(true);
+    setActiveTab("command");
+    if (options?.startDemo) {
+      activateDemo();
     }
+    if (window.location.hash !== "#dashboard-board") {
+      window.history.replaceState(null, "", "#dashboard-board");
+    }
+  };
+
+  const closeBoard = () => {
+    setBoardOpen(false);
+    deactivateDemo();
+    if (window.location.hash === "#dashboard-board") {
+      window.history.replaceState(null, "", "#dashboard");
+    }
+  };
+
+  useEffect(() => {
+    const syncFromHash = () => {
+      setBoardOpen(window.location.hash === "#dashboard-board");
+    };
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
+  }, []);
+
+  useEffect(() => {
+    if (!boardOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeBoard();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [boardOpen]);
+
+  useEffect(() => {
+    if (isDemoActive) setActiveTab("command");
   }, [isDemoActive]);
   const { incidents, kpis, elapsedSeconds } = useScenarioPlayback(isDemoActive);
 
@@ -183,40 +301,354 @@ export function DashboardPreview() {
     { id: "alerts"  as const, label: "Alerts",  icon: Megaphone },
   ];
 
+  const roles = [
+    {
+      number: "01",
+      kicker: "COMMUNITY",
+      title: "Citizen Portal",
+      body: "One-tap reporting with offline tracking — know when help is coming, even off-grid.",
+      mark: "/landing/stakeholder-citizen.png",
+      markOpacity: 1,
+      crop: true,
+      listHeight: 180,
+      surface: "#f5f8ff",
+      border: "#051439",
+      ink: "#00299a",
+      titleInk: "#00299a",
+      pill: "#e0eaff",
+      pillBorder: "#032277",
+      darkSurface: "#121a2e",
+      darkBorder: "#3d5a9a",
+      darkInk: "#9eb6ff",
+      darkTitle: "#d6e2ff",
+      darkPill: "#1a2744",
+      darkPillBorder: "#6b8cff",
+      points: [
+        ["One-Tap Emergency Reporting", "GPS auto-location with AI severity assessment"],
+        ["Offline Status Tracking", "Progress updates without internet"],
+        ["Community Alert Feed", "Nearby incidents and evacuation notices"],
+        ["Preparedness Resources", "Go-bag checklists and evacuation routes"],
+      ],
+      href: WEB_APP_URL,
+      label: "Explore Citizen Portal",
+    },
+    {
+      number: "02",
+      kicker: "FIRST RESPONDERS",
+      title: "Rescuer Dashboard",
+      body: "Self-assign missions, view GPS heatmaps, and accept incidents by expertise.",
+      mark: "/landing/stakeholder-rescuer.png",
+      markOpacity: 0.5,
+      crop: false,
+      listHeight: 193,
+      surface: "#fff5f5",
+      border: "#61130f",
+      ink: "#c62828",
+      titleInk: "#c21414",
+      pill: "#ffe2e0",
+      pillBorder: "#661717",
+      darkSurface: "#241416",
+      darkBorder: "#8a3a36",
+      darkInk: "#ffb4ae",
+      darkTitle: "#ffd0cb",
+      darkPill: "#3a1c1c",
+      darkPillBorder: "#e07a72",
+      points: [
+        ["Self-Assignment System", "Accept incidents by skill — Boat, Fire, Medical, or SAR"],
+        ["Real-Time GPS Heatmaps", "Live density maps for priority zones"],
+        ["Secure Team Comms", "Encrypted multi-team channels"],
+        ["AI Triage Briefings", "1-sentence summaries with severity scores"],
+      ],
+      href: WEB_APP_URL,
+      label: "Explore rescuer tools",
+    },
+    {
+      number: "03",
+      kicker: "GOVERNMENT",
+      title: "LGU Command Center",
+      body: "Coordinate multi-agency assets and track resources in real time.",
+      mark: "/landing/stakeholder-lgu.png",
+      markOpacity: 0.6,
+      crop: false,
+      listHeight: 206,
+      surface: "#fefdf5",
+      border: "#373525",
+      ink: "#49462c",
+      titleInk: "#49462c",
+      pill: "#fefcec",
+      pillBorder: "#49462c",
+      darkSurface: "#1c1b16",
+      darkBorder: "#6b6550",
+      darkInk: "#e6d7a8",
+      darkTitle: "#f3e6c0",
+      darkPill: "#2a281c",
+      darkPillBorder: "#c4b27a",
+      points: [
+        ["Multi-Agency Coordination", "Unified command for PNP, BFP, Medical, LGU, and NGOs"],
+        ["Resource Tracking", "Real-time inventory of boats, supplies, and vehicles"],
+        ["Analytics & Reporting", "Response metrics and post-disaster data"],
+        ["Role-Based Access", "Secure permissions across agencies"],
+      ],
+      href: "#dashboard-board",
+      label: "explore command center",
+    },
+  ];
+
   return (
     <section
       id="dashboard"
       ref={sectionRef}
-      className="py-20 bg-linear-to-br from-[#0a0a08] via-[#161613] to-[#1f1f1c]"
+      className={`px-4 py-20 sm:px-6 ${dark ? "bg-[#0e131b]" : "bg-[#f4f7fb]"}`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto mb-16 max-w-6xl">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex max-w-[480px] flex-col gap-8">
+            <div className={`h-px w-8 ${dark ? "bg-[#97b6f7]" : "bg-[#0033ad]"}`} />
+            <h2
+              className={`text-[clamp(32px,5vw,40px)] leading-tight tracking-[-1px] ${dark ? "text-[#f4f7ff]" : "text-[#0033ad]"}`}
+              style={{ fontFamily: displayFont, fontWeight: 600 }}
+            >
+              One Application,
+              <span className="mt-1 block italic text-[#e72218]" style={{ fontWeight: 700 }}>
+                Multiple Stakeholders
+              </span>
+            </h2>
+            <p className={`text-xs leading-normal ${dark ? "text-[#c5d0e4]" : "text-[#191f29]"}`} style={{ fontFamily: bodyFont }}>
+              Tailored interfaces and tools designed for citizens, rescue teams,
+              and government agencies — each optimized for their unique role in
+              disaster response.
+            </p>
+          </div>
+          <div className="flex items-end gap-6 sm:gap-12" aria-hidden>
+            <div className="flex w-14 flex-col items-center gap-2">
+              <div className="relative aspect-[90/144] w-full overflow-hidden bg-[#e1e5ea]">
+                <div className="absolute top-1/2 left-1/2 h-14 w-9 -translate-x-1/2 -translate-y-1/2 bg-[#97b6f7]" />
+              </div>
+              <p className={`text-xs uppercase ${dark ? "text-[#c5d0e4]" : "text-[#191f29]"}`} style={{ fontFamily: bodyFont }}>Mobile</p>
+            </div>
+            <div className="flex w-20 flex-col items-center gap-2">
+              <div className="relative h-[90px] w-full overflow-hidden bg-[#e1e5ea]">
+                <div className="absolute top-1/2 left-1/2 size-14 -translate-x-1/2 -translate-y-1/2 bg-[#97b6f7]" />
+              </div>
+              <p className={`text-xs uppercase ${dark ? "text-[#c5d0e4]" : "text-[#191f29]"}`} style={{ fontFamily: bodyFont }}>Tablet</p>
+            </div>
+            <div className="flex w-20 flex-col items-center gap-4">
+              <div className="flex w-full flex-col items-center gap-2">
+                <div className="relative h-14 w-full overflow-hidden bg-[#e1e5ea]">
+                  <div className="absolute top-1/2 left-1/2 h-9 w-14 -translate-x-1/2 -translate-y-1/2 bg-[#97b6f7]" />
+                </div>
+                <div className="flex w-12 flex-col items-center gap-1">
+                  <div className="h-2 w-5 bg-[#e1e5ea]" />
+                  <div className="h-1 w-full bg-[#e1e5ea]" />
+                </div>
+              </div>
+              <p className={`text-xs uppercase ${dark ? "text-[#c5d0e4]" : "text-[#191f29]"}`} style={{ fontFamily: bodyFont }}>Desktop</p>
+            </div>
+          </div>
+        </div>
+        <div className="stakeholder-cards mt-10 grid gap-8 md:grid-cols-2">
+          {roles.map((role) => (
+            <article
+              key={role.title}
+              className="relative flex min-h-[548px] flex-col justify-between gap-6 overflow-hidden border p-8"
+              style={{
+                background: dark ? role.darkSurface : role.surface,
+                borderColor: dark ? role.darkBorder : role.border,
+              }}
+            >
+              <div
+                className="pointer-events-none absolute h-[251px] w-[253px] overflow-hidden"
+                style={{
+                  left: "calc(50% + 55.33px)",
+                  top: "calc(50% - 148.5px)",
+                  transform: "translate(-50%, -50%)",
+                  opacity: role.markOpacity,
+                }}
+              >
+                <img
+                  src={role.mark}
+                  alt=""
+                  className={role.crop ? "absolute max-w-none" : "absolute inset-0 h-full w-full object-fill"}
+                  style={
+                    role.crop
+                      ? { top: "-47.76%", left: "-18.87%", height: "208.98%", width: "138.01%" }
+                      : { objectPosition: "bottom" }
+                  }
+                />
+              </div>
+              <div className="relative flex h-[59px] items-center justify-between">
+                <span className="text-[40px] leading-[59px]" style={{ fontFamily: numberFont, color: dark ? role.darkInk : role.ink }}>
+                  {role.number}
+                </span>
+                <span
+                  className="border px-[9px] py-2 text-[10px] leading-[13px]"
+                  style={{
+                    fontFamily: bodyFont,
+                    fontWeight: 500,
+                    color: dark ? role.darkInk : role.ink,
+                    background: dark ? role.darkPill : role.pill,
+                    borderColor: dark ? role.darkPillBorder : role.pillBorder,
+                  }}
+                >
+                  {role.kicker}
+                </span>
+              </div>
+              <h3
+                className="relative text-2xl leading-8 tracking-[-0.025em]"
+                style={{ fontFamily: displayFont, fontWeight: 700, color: dark ? role.darkTitle : role.titleInk }}
+              >
+                {role.title}
+              </h3>
+              <p className="relative text-xs leading-4" style={{ fontFamily: bodyFont, color: dark ? "#c5d0e4" : "#191f29" }}>
+                {role.body}
+              </p>
+              <div className={`relative h-px w-full ${dark ? "bg-[#3d4d6b]" : "bg-[#3d495c]"}`} />
+              <ul
+                className="relative flex w-full max-w-[297px] shrink-0 flex-col items-start gap-4"
+                style={{ minHeight: role.listHeight }}
+              >
+                {role.points.map(([title, detail]) => (
+                  <li
+                    key={title}
+                    className="flex w-full shrink-0 grow-0 items-center self-stretch"
+                    style={{ gap: 6, minHeight: 33 }}
+                  >
+                    <span
+                      aria-hidden
+                      className="box-border size-[22px] shrink-0 grow-0 bg-cover bg-center"
+                      style={{ backgroundImage: "url(/landing/stakeholder-mark.png)" }}
+                    />
+                    <div className="flex min-h-[33px] w-[270px] shrink-0 grow-0 flex-col items-start gap-1">
+                      <p
+                        className="h-4 w-[270px] shrink-0 grow-0 self-stretch text-xs leading-4 font-bold"
+                        style={{ fontFamily: bodyFont, color: dark ? "#d6e2ff" : "#032277" }}
+                      >
+                        {title}
+                      </p>
+                      <p
+                        className="w-[270px] shrink-0 grow-0 text-[10px] leading-[13px] font-normal"
+                        style={{ fontFamily: bodyFont, minHeight: 13, color: dark ? "#9aabc4" : "#191f29" }}
+                      >
+                        {detail}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <div className={`relative h-px w-full ${dark ? "bg-[#3d4d6b]" : "bg-[#3d495c]"}`} />
+              {role.href === WEB_APP_URL ? (
+                <WebAppLink
+                  className="group inline-flex w-fit cursor-pointer items-center gap-4 text-xs uppercase underline-offset-4 transition-[color,transform,opacity] duration-200 hover:underline active:translate-x-0.5 active:opacity-80"
+                  style={{ fontFamily: bodyFont, color: dark ? role.darkInk : role.ink }}
+                >
+                  {role.label}
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden
+                    className="transition-transform duration-200 group-hover:translate-x-1 group-active:translate-x-1.5"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" />
+                  </svg>
+                </WebAppLink>
+              ) : (
+                <a
+                  href={role.href}
+                  className="group inline-flex w-fit cursor-pointer items-center gap-4 text-xs uppercase underline-offset-4 transition-[color,transform,opacity] duration-200 hover:underline active:translate-x-0.5 active:opacity-80"
+                  style={{ fontFamily: bodyFont, color: dark ? role.darkInk : role.ink }}
+                  onClick={
+                    role.href === "#dashboard-board"
+                      ? (event) => {
+                          event.preventDefault();
+                          openBoard();
+                        }
+                      : undefined
+                  }
+                >
+                  {role.label}
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden
+                    className="transition-transform duration-200 group-hover:translate-x-1 group-active:translate-x-1.5"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" />
+                  </svg>
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <SimulatedDemoCta dark={dark} onStart={() => openBoard({ startDemo: true })} />
+
+      {boardOpen && (
+        <div
+          id="dashboard-board"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="dashboard-board-title"
+          className="fixed inset-0 z-[100] flex h-dvh w-full flex-col overflow-hidden bg-[#12141c]"
+        >
+          <div className="flex shrink-0 items-center justify-between gap-4 border-b border-[#e0eaff]/15 bg-[#0e131b] px-4 py-3 sm:px-6">
+            <div className="flex min-w-0 items-center gap-2 text-sm text-[#e0eaff]/80" style={{ fontFamily: bodyFont }}>
+              <ShieldAlert className="h-4 w-4 shrink-0 text-red-400" aria-hidden />
+              <span className="truncate">Dark preview · LGU Command Center</span>
+            </div>
+            <button
+              type="button"
+              onClick={closeBoard}
+              className="inline-flex cursor-pointer items-center gap-2 border border-[#e0eaff]/25 px-4 py-2 text-xs font-medium uppercase tracking-wide text-[#f6f7f9] transition-colors hover:bg-[#e0eaff]/10"
+              style={{ fontFamily: bodyFont }}
+            >
+              <X className="size-4" aria-hidden />
+              Exit
+            </button>
+          </div>
+
+          <div className="min-h-0 flex-1 overflow-y-auto px-4 py-8 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-7xl">
 
         {/* ── Section header ── */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 mb-6 bg-[#e0eaff]/5 border border-[#e0eaff]/20 backdrop-blur-sm text-[#e0eaff] text-sm font-medium px-5 py-2.5 rounded-full">
-            <ShieldAlert className="h-4 w-4 text-red-400" />
-            LGU Command Center
-          </div>
-          <h2 className="text-5xl font-bold text-[#fefdf5] mb-6 tracking-tight">
-            <span className="bg-gradient-to-r from-[#fefdf5] to-[#e0eaff] bg-clip-text text-transparent">
-              Unified Command Dashboard
-            </span>
+        <div className="mb-10 text-center">
+          <p
+            className="mb-3 text-[10px] font-medium tracking-[0.14em] text-[#f3dfa8] uppercase"
+            style={{ fontFamily: bodyFont }}
+          >
+            Scenario data only · no live dispatch
+          </p>
+          <h2
+            id="dashboard-board-title"
+            className="mb-4 text-[clamp(28px,4.5vw,44px)] tracking-tight text-[#f4f7ff]"
+            style={{ fontFamily: displayFont, fontWeight: 600 }}
+          >
+            Unified Command Dashboard
           </h2>
-          <p className="text-xl text-[#e0eaff]/70 max-w-3xl mx-auto leading-relaxed">
-            Real-time operational overview for Local Government Units to
-            coordinate multi-agency disaster response efforts effectively.
+          <p
+            className="mx-auto max-w-2xl text-sm leading-relaxed text-[#e0eaff]/70 sm:text-base"
+            style={{ fontFamily: bodyFont }}
+          >
+            Simulated LGU board — fictitious incidents for education. Nothing here
+            requests assistance or dispatches real responders.
           </p>
 
-          <div className="mt-8 flex justify-center">
+          <div className="mt-6 flex justify-center">
             <button
+              type="button"
               onClick={toggleDemo}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium border transition-all duration-300 cursor-pointer ${
+              className={`inline-flex cursor-pointer items-center gap-2 border px-5 py-2.5 text-sm font-medium uppercase tracking-wide transition-colors ${
                 isDemoActive
                   ? "border-green-400/60 bg-green-400/10 text-green-300 hover:bg-green-400/20"
-                  : "border-[#e0eaff]/20 bg-[#e0eaff]/5 text-[#e0eaff]/70 hover:bg-[#e0eaff]/10 hover:border-[#e0eaff]/40"
+                  : "border-[#97b6f7]/50 bg-[#0033ad] text-[#f6f7f9] hover:bg-[#00268a]"
               }`}
+              style={{ fontFamily: bodyFont }}
             >
-              <FlaskConical className="h-4 w-4" />
+              <FlaskConical className="size-4 shrink-0" aria-hidden />
               {isDemoActive ? "Exit Demo Simulation" : "Start Simulated Demo"}
             </button>
           </div>
@@ -224,7 +656,7 @@ export function DashboardPreview() {
 
         {/* ── Demo mode banner ── */}
         {isDemoActive && (
-          <div className="mb-6 relative overflow-hidden rounded-xl border border-green-400/30 bg-green-400/5 backdrop-blur-md px-5 py-3 flex items-center justify-between">
+          <div className="mb-6 relative overflow-hidden border border-green-400/30 bg-green-400/5 backdrop-blur-md px-5 py-3 flex items-center justify-between">
             {/* Scan-line progress */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
               <div
@@ -264,7 +696,7 @@ export function DashboardPreview() {
         )}
 
         {/* ── KPI strip — always visible, highlights when live ── */}
-        <div className={`mb-6 grid grid-cols-2 sm:grid-cols-4 gap-3 rounded-2xl transition-all duration-500 ${isDemoActive ? "p-2 bg-green-400/5 ring-1 ring-green-400/20" : ""}`}>
+        <div className={`mb-6 grid grid-cols-2 sm:grid-cols-4 gap-3 transition-all duration-500 ${isDemoActive ? "p-2 bg-green-400/5 ring-1 ring-green-400/20" : ""}`}>
           {[
             { label: "Ongoing Missions",  value: kpis.ongoingMissions,  icon: <ShieldAlert className="h-4 w-4 text-orange-400" />, color: "text-orange-400" },
             { label: "Active Responders", value: kpis.activeResponders, icon: <Users className="h-4 w-4 text-blue-400" />,        color: "text-blue-400"   },
@@ -273,7 +705,7 @@ export function DashboardPreview() {
           ].map((kpi) => (
             <div
               key={kpi.label}
-              className={`backdrop-blur-md border rounded-xl px-4 py-3 flex items-center gap-3 transition-all duration-500 ${
+              className={`backdrop-blur-md border px-4 py-3 flex items-center gap-3 transition-all duration-500 ${
                 isDemoActive
                   ? "bg-[#161613]/90 border-green-400/20"
                   : "bg-[#161613]/80 border-[#e0eaff]/10"
@@ -296,12 +728,12 @@ export function DashboardPreview() {
         </div>
 
         {/* ── Tab bar ── */}
-        <div className="mb-6 flex gap-1 bg-[#0a0a08]/60 border border-[#e0eaff]/10 rounded-2xl p-1.5">
+        <div className="mb-6 flex gap-1 bg-[#0a0a08]/60 border border-[#e0eaff]/10 p-1.5">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer ${
+              className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-3 text-sm font-medium transition-all duration-200 cursor-pointer ${
                 activeTab === tab.id
                   ? "bg-[#161613] text-[#fefdf5] shadow-sm border border-[#e0eaff]/10"
                   : "text-[#e0eaff]/50 hover:text-[#e0eaff]/70"
@@ -321,7 +753,7 @@ export function DashboardPreview() {
 
             {/* Priority Feed */}
             <div className="lg:col-span-2">
-              <Card className="bg-[#161613]/80 backdrop-blur-md border border-[#e0eaff]/20 shadow-2xl rounded-xl">
+              <Card className="bg-[#161613]/80 backdrop-blur-md border border-[#e0eaff]/20 shadow-2xl rounded-none">
                 <CardHeader className="pb-4">
                   <div className="flex items-center justify-between">
                     <CardTitle className="text-[#fefdf5] flex items-center gap-2">
@@ -334,7 +766,7 @@ export function DashboardPreview() {
                         </span>
                       )}
                     </CardTitle>
-                    <Badge className="bg-gradient-to-r from-red-500 to-red-600 text-white shadow-lg border-0">
+                    <Badge className="rounded-none bg-gradient-to-r from-red-500 to-red-600 text-white shadow-lg border-0">
                       {criticalCount} Critical
                     </Badge>
                   </div>
@@ -350,7 +782,7 @@ export function DashboardPreview() {
                       return (
                         <div
                           key={incident.id}
-                          className="bg-[#0a0a08]/60 backdrop-blur-sm border border-[#e0eaff]/10 rounded-xl p-4 hover:border-[#e0eaff]/25 hover:bg-[#0a0a08]/80 transition-all duration-300 cursor-pointer select-none"
+                          className="bg-[#0a0a08]/60 backdrop-blur-sm border border-[#e0eaff]/10 p-4 hover:border-[#e0eaff]/25 hover:bg-[#0a0a08]/80 transition-all duration-300 cursor-pointer select-none"
                           style={{
                             animation:
                               incident.ageSeconds < 2 && isDemoActive
@@ -370,7 +802,7 @@ export function DashboardPreview() {
                                   <span className="text-[#fefdf5] font-semibold text-sm font-mono">
                                     {incident.id}
                                   </span>
-                                  <Badge className={`${getSeverityColor(incident.severity)} text-xs border`}>
+                                  <Badge className={`rounded-none ${getSeverityColor(incident.severity)} text-xs border`}>
                                     {incident.severity}
                                   </Badge>
                                   {idx === 0 && (
@@ -387,7 +819,7 @@ export function DashboardPreview() {
                             <div className="flex items-center gap-2 shrink-0 ml-2">
                               <Badge
                                 variant="outline"
-                                className="text-[#e0eaff]/70 border-[#e0eaff]/25 bg-[#e0eaff]/5 text-xs"
+                                className="rounded-none text-[#e0eaff]/70 border-[#e0eaff]/25 bg-[#e0eaff]/5 text-xs"
                               >
                                 {incident.status}
                               </Badge>
@@ -429,7 +861,7 @@ export function DashboardPreview() {
                           {isExpanded && (
                             <div className="mt-3 pt-3 border-t border-[#e0eaff]/10 space-y-3">
                               {/* AI summary preview */}
-                              <div className="bg-purple-500/5 border border-purple-500/20 rounded-lg p-3">
+                              <div className="bg-purple-500/5 border border-purple-500/20 p-3">
                                 <div className="flex items-center gap-1.5 mb-1.5">
                                   <div className="w-1.5 h-1.5 rounded-full bg-purple-400" />
                                   <span className="text-purple-400 text-[10px] font-semibold uppercase tracking-wider">
@@ -444,7 +876,7 @@ export function DashboardPreview() {
                               </div>
 
                               <div className="grid grid-cols-2 gap-2 text-xs">
-                                <div className="bg-[#e0eaff]/5 rounded-lg px-3 py-2">
+                                <div className="bg-[#e0eaff]/5 px-3 py-2">
                                   <div className="text-[#e0eaff]/40 mb-0.5">Priority Score</div>
                                   <div
                                     className={`font-bold ${
@@ -462,7 +894,7 @@ export function DashboardPreview() {
                                       : "4.5 / 10"}
                                   </div>
                                 </div>
-                                <div className="bg-[#e0eaff]/5 rounded-lg px-3 py-2">
+                                <div className="bg-[#e0eaff]/5 px-3 py-2">
                                   <div className="text-[#e0eaff]/40 mb-0.5">Assigned</div>
                                   <div
                                     className={
@@ -480,13 +912,13 @@ export function DashboardPreview() {
 
                               <div className="flex gap-2">
                                 <button
-                                  className="flex-1 py-1.5 rounded-lg bg-[#e0eaff]/5 border border-[#e0eaff]/15 text-[#e0eaff]/50 hover:bg-[#e0eaff]/10 hover:text-[#e0eaff]/80 transition-colors text-xs cursor-pointer"
+                                  className="flex-1 py-1.5 bg-[#e0eaff]/5 border border-[#e0eaff]/15 text-[#e0eaff]/50 hover:bg-[#e0eaff]/10 hover:text-[#e0eaff]/80 transition-colors text-xs cursor-pointer"
                                   onClick={(e) => e.stopPropagation()}
                                 >
                                   View on Map
                                 </button>
                                 <button
-                                  className="flex-1 py-1.5 rounded-lg bg-blue-500/10 border border-blue-500/30 text-blue-400 hover:bg-blue-500/20 transition-colors text-xs cursor-pointer"
+                                  className="flex-1 py-1.5 bg-blue-500/10 border border-blue-500/30 text-blue-400 hover:bg-blue-500/20 transition-colors text-xs cursor-pointer"
                                   onClick={(e) => e.stopPropagation()}
                                 >
                                   Assign Responder
@@ -499,7 +931,7 @@ export function DashboardPreview() {
                     })
                   )}
 
-                  <Button className="w-full bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white mt-2 shadow-lg hover:shadow-xl transition-all duration-300 rounded-xl">
+                  <Button className="w-full bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white mt-2 shadow-lg hover:shadow-xl transition-all duration-300 rounded-none">
                     View All Reports
                   </Button>
                 </CardContent>
@@ -510,7 +942,7 @@ export function DashboardPreview() {
             <div className="space-y-6">
 
               {/* Responder Status */}
-              <Card className="bg-[#161613]/80 backdrop-blur-md border border-[#e0eaff]/20 shadow-2xl rounded-xl">
+              <Card className="bg-[#161613]/80 backdrop-blur-md border border-[#e0eaff]/20 shadow-2xl rounded-none">
                 <CardHeader className="pb-3">
                   <CardTitle className="text-[#fefdf5] flex items-center gap-2 text-base">
                     <Users className="h-5 w-5 text-blue-400" />
@@ -540,7 +972,7 @@ export function DashboardPreview() {
                   </div>
                   <button
                     onClick={() => setActiveTab("team")}
-                    className="w-full py-2 rounded-lg bg-[#e0eaff]/5 border border-[#e0eaff]/15 text-[#e0eaff]/50 hover:bg-[#e0eaff]/10 hover:text-[#e0eaff]/80 transition-colors text-xs cursor-pointer"
+                    className="w-full py-2 bg-[#e0eaff]/5 border border-[#e0eaff]/15 text-[#e0eaff]/50 hover:bg-[#e0eaff]/10 hover:text-[#e0eaff]/80 transition-colors text-xs cursor-pointer"
                   >
                     View Full Roster →
                   </button>
@@ -548,7 +980,7 @@ export function DashboardPreview() {
               </Card>
 
               {/* Evacuation Centers */}
-              <Card className="bg-[#161613]/80 backdrop-blur-md border border-[#e0eaff]/20 shadow-2xl rounded-xl">
+              <Card className="bg-[#161613]/80 backdrop-blur-md border border-[#e0eaff]/20 shadow-2xl rounded-none">
                 <CardHeader className="pb-3">
                   <CardTitle className="text-[#fefdf5] flex items-center gap-2 text-base">
                     <Building2 className="h-5 w-5 text-purple-400" />
@@ -604,7 +1036,7 @@ export function DashboardPreview() {
             TEAM TAB
         ══════════════════════════════════════════════════════════════════════ */}
         {activeTab === "team" && (
-          <Card className="bg-[#161613]/80 backdrop-blur-md border border-[#e0eaff]/20 shadow-2xl rounded-xl">
+          <Card className="bg-[#161613]/80 backdrop-blur-md border border-[#e0eaff]/20 shadow-2xl rounded-none">
             <CardHeader className="pb-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <CardTitle className="text-[#fefdf5] flex items-center gap-2">
@@ -632,7 +1064,7 @@ export function DashboardPreview() {
                     On Break
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <div className="w-2 h-2 rounded-sm bg-[#e0eaff]/25" />
+                    <div className="w-2 h-2 bg-[#e0eaff]/25" />
                     Off Duty
                   </div>
                 </div>
@@ -643,7 +1075,7 @@ export function DashboardPreview() {
                 {MOCK_RESPONDERS.map((r) => (
                   <div
                     key={r.id}
-                    className="bg-[#0a0a08]/60 border border-[#e0eaff]/10 rounded-xl p-4 hover:border-[#e0eaff]/25 transition-all duration-300"
+                    className="bg-[#0a0a08]/60 border border-[#e0eaff]/10 p-4 hover:border-[#e0eaff]/25 transition-all duration-300"
                   >
                     <div className="flex items-start justify-between mb-3">
                       <div className="flex items-center gap-2.5">
@@ -656,7 +1088,7 @@ export function DashboardPreview() {
                         </div>
                       </div>
                       <Badge
-                        className={`text-[10px] border ${
+                        className={`rounded-none text-[10px] border ${
                           r.role === "Rescue"
                             ? "bg-red-500/15 text-red-400 border-red-500/25"
                             : "bg-blue-500/15 text-blue-400 border-blue-500/25"
@@ -667,7 +1099,7 @@ export function DashboardPreview() {
                     </div>
 
                     <div
-                      className={`text-xs rounded-lg px-2.5 py-1.5 ${
+                      className={`text-xs px-2.5 py-1.5 ${
                         r.status === "Available"
                           ? "bg-green-400/5 text-green-400/80 border border-green-400/15"
                           : r.status === "On Mission"
@@ -696,7 +1128,7 @@ export function DashboardPreview() {
 
             {/* Broadcast list */}
             <div className="lg:col-span-2">
-              <Card className="bg-[#161613]/80 backdrop-blur-md border border-[#e0eaff]/20 shadow-2xl rounded-xl">
+              <Card className="bg-[#161613]/80 backdrop-blur-md border border-[#e0eaff]/20 shadow-2xl rounded-none">
                 <CardHeader className="pb-4">
                   <CardTitle className="text-[#fefdf5] flex items-center gap-2">
                     <Megaphone className="h-5 w-5 text-orange-400" />
@@ -707,7 +1139,7 @@ export function DashboardPreview() {
                   {MOCK_BROADCASTS.map((b) => (
                     <div
                       key={b.id}
-                      className="bg-[#0a0a08]/60 border border-[#e0eaff]/10 rounded-xl p-4 hover:border-[#e0eaff]/25 transition-all duration-300"
+                      className="bg-[#0a0a08]/60 border border-[#e0eaff]/10 p-4 hover:border-[#e0eaff]/25 transition-all duration-300"
                     >
                       <div className="flex items-start justify-between mb-2">
                         <div className="flex items-center gap-2 flex-wrap min-w-0">
@@ -715,7 +1147,7 @@ export function DashboardPreview() {
                             {b.title}
                           </span>
                           <Badge
-                            className={`text-xs border shrink-0 ${getUrgencyColor(b.urgency)}`}
+                            className={`rounded-none text-xs border shrink-0 ${getUrgencyColor(b.urgency)}`}
                           >
                             {b.urgency}
                           </Badge>
@@ -758,7 +1190,7 @@ export function DashboardPreview() {
                     </div>
                   ))}
 
-                  <Button className="w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white mt-2 shadow-lg hover:shadow-xl transition-all duration-300 rounded-xl">
+                  <Button className="w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white mt-2 shadow-lg hover:shadow-xl transition-all duration-300 rounded-none">
                     Send New Broadcast
                   </Button>
                 </CardContent>
@@ -769,7 +1201,7 @@ export function DashboardPreview() {
             <div className="space-y-6">
 
               {/* I Am Safe Pulse */}
-              <Card className="bg-[#161613]/80 backdrop-blur-md border border-[#e0eaff]/20 shadow-2xl rounded-xl">
+              <Card className="bg-[#161613]/80 backdrop-blur-md border border-[#e0eaff]/20 shadow-2xl rounded-none">
                 <CardHeader className="pb-3">
                   <CardTitle className="text-[#fefdf5] flex items-center gap-2 text-base">
                     <UserCheck className="h-5 w-5 text-green-400" />
@@ -818,7 +1250,7 @@ export function DashboardPreview() {
               </Card>
 
               {/* Broadcast Stats */}
-              <Card className="bg-[#161613]/80 backdrop-blur-md border border-[#e0eaff]/20 shadow-2xl rounded-xl">
+              <Card className="bg-[#161613]/80 backdrop-blur-md border border-[#e0eaff]/20 shadow-2xl rounded-none">
                 <CardHeader className="pb-3">
                   <CardTitle className="text-[#fefdf5] flex items-center gap-2 text-base">
                     <Radio className="h-5 w-5 text-blue-400" />
@@ -859,7 +1291,10 @@ export function DashboardPreview() {
           </div>
         )}
 
-      </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       <style>{`
         @keyframes fadeInDown {

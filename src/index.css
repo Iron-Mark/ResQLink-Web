@@ -5,6 +5,82 @@ html, body {
   max-width: 100%;
 }
 
+[data-page-theme="dark"] {
+  color-scheme: dark;
+}
+
+[data-page-theme="light"] {
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.42s;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .page-theme-root--transitioning :where(
+    section,
+    footer,
+    nav,
+    article,
+    header,
+    main,
+    div,
+    p,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    span,
+    a,
+    button,
+    li,
+    small,
+    label,
+    ul,
+    ol
+  ) {
+    transition-property: background-color, color, border-color, box-shadow, outline-color, fill,
+      stroke;
+    transition-duration: 0.42s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+.cta-band {
+  padding: 64px 16px;
+}
+
+@media (width >= 40rem) {
+  .cta-band {
+    padding: 72px 24px;
+  }
+}
+
+@media (width >= 72rem) {
+  .cta-band {
+    padding: 88px max(48px, calc((100% - 1152px) / 2));
+  }
+
+  .cta-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 76px;
+  }
+
+  .cta-title {
+    width: 558px;
+    height: 106px;
+    align-self: stretch;
+    flex: none;
+  }
+}
+
 /*! tailwindcss v4.1.3 | MIT License | https://tailwindcss.com */
 @layer properties {
   @supports (((-webkit-hyphens: none)) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color: rgb(from red r g b)))) {
@@ -7148,5 +7224,120 @@ html {
 
   20%, 50% {
     opacity: 0;
+  }
+}
+
+@media (width >= 64rem) {
+  .lg\:block {
+    display: block;
+  }
+
+  .lg\:hidden {
+    display: none;
+  }
+
+  .lg\:items-end {
+    align-items: flex-end;
+  }
+
+  .lg\:justify-between {
+    justify-content: space-between;
+  }
+
+  .lg\:overflow-visible {
+    overflow: visible;
+  }
+
+  .lg\:flex-row {
+    flex-direction: row;
+  }
+
+  .lg\:items-center {
+    align-items: center;
+  }
+
+  .lg\:items-start {
+    align-items: flex-start;
+  }
+
+  .lg\:gap-20 {
+    gap: 5rem;
+  }
+
+  .lg\:border-t-0 {
+    border-top-width: 0;
+  }
+
+  .lg\:border-l {
+    border-left-width: 1px;
+  }
+
+  .cta-split {
+    gap: 76px;
+  }
+
+  .feature-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    min-height: 324px;
+  }
+
+  .stakeholder-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .feature-display {
+    font-size: 40px;
+    line-height: 53px;
+  }
+}
+
+.feature-display {
+  font-size: clamp(28px, 4.4vw, 40px);
+  line-height: 1.32;
+}
+
+.footer-band {
+  padding: 28px 16px 20px;
+}
+
+@media (width >= 40rem) {
+  .footer-band {
+    padding: 32px 24px 20px;
+  }
+}
+
+@media (width >= 90rem) {
+  .footer-band {
+    padding: 36px 137px 20px;
+  }
+
+  .footer-columns {
+    column-gap: clamp(1.5rem, 4vw, 4.5rem);
+  }
+}
+
+@media (width >= 64rem) {
+  .mesh-band-headers,
+  .mesh-band-body {
+    align-items: start;
+  }
+
+  .mesh-band-col-title {
+    min-height: 3.25rem;
+  }
+}
+
+.sdg-card {
+  padding: 24px;
+}
+
+.sdg-accent {
+  font-weight: 700;
+  color: var(--sdg-accent);
+}
+
+@media (width >= 40rem) {
+  .sdg-card {
+    padding: 48px;
   }
 }

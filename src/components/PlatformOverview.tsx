@@ -1,171 +1,205 @@
-import { Button } from "./ui/button";
-import { Badge } from "./ui/badge";
-import {
-  Smartphone,
-  Shield,
-  Building2,
-  ArrowRight,
-  Users,
-  AlertTriangle,
-  Activity,
-  MapPin,
-  Radio,
-  Truck,
-} from "lucide-react";
+import { BatteryMedium, Bluetooth, Route } from "lucide-react";
+import { usePageTheme } from "../context/PageTheme";
+import { MeshHopVisualization } from "./MeshHopVisualization";
+import { SerifAccent, bodyFont, displayFont } from "./landing/frame";
 
-const platforms = [
-  {
-    title: "Citizen Portal",
-    description:
-      "Empower communities with instant reporting and real-time alerts",
-    icon: <Smartphone className="h-12 w-12" />,
-    gradient: "from-blue-500 to-cyan-500",
-    bgGradient: "from-blue-500/20 to-cyan-500/10",
-    features: [
-      {
-        icon: <AlertTriangle className="h-5 w-5" />,
-        text: "One-tap emergency reporting",
-      },
-      {
-        icon: <MapPin className="h-5 w-5" />,
-        text: "Automatic location sharing",
-      },
-      {
-        icon: <Activity className="h-5 w-5" />,
-        text: "Real-time status updates",
-      },
-    ],
-  },
-  {
-    title: "Rescuer Dashboard",
-    description: "Advanced tools for first responders and rescue teams",
-    icon: <Shield className="h-12 w-12" />,
-    gradient: "from-green-500 to-emerald-500",
-    bgGradient: "from-green-500/20 to-emerald-500/10",
-    features: [
-      {
-        icon: <Radio className="h-5 w-5" />,
-        text: "Secure team communications",
-      },
-      { icon: <MapPin className="h-5 w-5" />, text: "Live incident mapping" },
-      { icon: <Users className="h-5 w-5" />, text: "Multi-team coordination" },
-    ],
-  },
-  {
-    title: "LGU Command Center",
-    description: "Comprehensive oversight for government coordination",
-    icon: <Building2 className="h-12 w-12" />,
-    gradient: "from-purple-500 to-pink-500",
-    bgGradient: "from-purple-500/20 to-pink-500/10",
-    features: [
-      { icon: <Truck className="h-5 w-5" />, text: "Resource allocation" },
-      { icon: <Activity className="h-5 w-5" />, text: "Analytics & reporting" },
-      {
-        icon: <Users className="h-5 w-5" />,
-        text: "Multi-agency coordination",
-      },
-    ],
-  },
+const hops = [
+  ["01", "#e24a4a", "Citizen taps SOS — BLE broadcast begins"],
+  ["02", "#5b92f5", "Signal hops through community mesh nodes"],
+  ["03", "#5b92f5", "Relay nodes amplify and route to gateway"],
+  ["04", "#5b92f5", "Rescue team dispatched — ETA sent back"],
 ];
 
-export function PlatformOverview() {
+const traits = [
+  [Bluetooth, "Offline Mesh Networking", "BLE creates a device-to-device network — no cell towers or internet required."],
+  [BatteryMedium, "Ultra-Low Power", "BLE 5.0 operates for hours on minimal battery, even during extended outages."],
+  [Route, "Self-Healing Network", "Auto-reroutes signals when nodes go offline — resilient by design."],
+];
+
+function MeshColumnHeader({ title, body }: { title: string; body: string }) {
   return (
-    <section className="py-32 bg-gradient-to-br from-[#161613] via-[#1a1a17] to-[#0a0a08] relative">
-      {/* Background decorations */}
-      <div className="absolute top-1/4 left-0 w-96 h-96 bg-gradient-to-r from-purple-500/10 to-blue-500/10 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-gradient-to-r from-red-500/10 to-orange-500/10 rounded-full blur-3xl"></div>
+    <div className="w-full min-w-0">
+      <h3
+        className="mesh-band-col-title text-2xl leading-tight text-white"
+        style={{ fontFamily: displayFont, fontWeight: 700 }}
+      >
+        {title}
+      </h3>
+      <p className="mt-2 text-sm leading-snug text-[#c5d0e4]" style={{ fontFamily: bodyFont }}>
+        {body}
+      </p>
+    </div>
+  );
+}
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-20">
-          <Badge className="mb-6 bg-gradient-to-r from-purple-500/20 to-pink-500/20 text-[#e0eaff] border-[#e0eaff]/30 backdrop-blur-sm px-6 py-3">
-            Three Specialized Platforms
-          </Badge>
-          <h2 className="text-5xl md:text-6xl font-bold text-[#fefdf5] mb-6 tracking-tight">
-            <span className="bg-gradient-to-r from-[#fefdf5] to-[#e0eaff] bg-clip-text text-transparent">
-              One Application, Multiple Stakeholders
-            </span>
-          </h2>
-          <p className="text-xl text-[#e0eaff]/70 max-w-3xl mx-auto leading-relaxed">
-            Tailored interfaces and tools designed for citizens, rescue teams,
-            and government agencies
-          </p>
-        </div>
+export function PlatformOverview() {
+  const { dark } = usePageTheme();
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {platforms.map((platform, index) => (
-            <div
-              key={index}
-              className={`relative group bg-gradient-to-br ${platform.bgGradient} backdrop-blur-sm border border-[#e0eaff]/20 rounded-3xl p-8 hover:border-[#e0eaff]/40 transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl overflow-hidden`}
+  return (
+    <>
+      <section id="platforms" className={`relative scroll-mt-20 overflow-hidden px-4 pt-[10px] pb-[106px] sm:px-6 ${dark ? "bg-[#0c1016] text-[#e7eefc]" : "bg-[#f4f7fb]"}`}>
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage: "url(/landing/footer-dot.svg)",
+            backgroundSize: "9px 9px",
+            opacity: dark ? 0.16 : 1,
+          }}
+        />
+        <div className="relative mx-auto w-full max-w-[1181px]">
+          <div className="ml-[5px] flex w-full max-w-[791px] flex-col items-start gap-4">
+            <img src="/landing/resqpath-eyebrow.svg" alt="" width={32} height={1} />
+            <h2
+              className={dark ? "text-[#f4f7ff]" : "text-[#0033ad]"}
+              style={{ fontFamily: displayFont, fontWeight: 600, fontSize: 40, letterSpacing: "-1px", lineHeight: "normal" }}
             >
-              {/* Background gradient overlay */}
-              <div
-                className={`absolute inset-0 bg-gradient-to-br ${platform.bgGradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
-              ></div>
-
-              <div className="relative z-10">
-                {/* Icon */}
-                <div
-                  className={`bg-gradient-to-r ${platform.gradient} p-4 rounded-2xl w-fit mb-6 shadow-xl group-hover:scale-110 transition-transform duration-300`}
-                >
-                  <div className="text-white">{platform.icon}</div>
-                </div>
-
-                {/* Content */}
-                <h3 className="text-2xl font-bold text-[#fefdf5] mb-4 group-hover:text-white transition-colors duration-300">
-                  {platform.title}
-                </h3>
-                <p className="text-[#e0eaff]/70 mb-8 leading-relaxed group-hover:text-white/80 transition-colors duration-300">
-                  {platform.description}
-                </p>
-
-                {/* Features */}
-                <div className="space-y-4 mb-8">
-                  {platform.features.map((feature, featureIndex) => (
-                    <div
-                      key={featureIndex}
-                      className="flex items-center gap-3 text-[#e0eaff]/80 group-hover:text-white/90 transition-colors duration-300"
-                    >
-                      <div className="text-[#e0eaff]/60 group-hover:text-white/70 transition-colors duration-300">
-                        {feature.icon}
-                      </div>
-                      <span className="text-sm font-medium">
-                        {feature.text}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* CTA */}
-                <Button className="w-full bg-white/10 hover:bg-white/20 text-white border border-white/20 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 rounded-xl group-hover:bg-white/20">
-                  Learn More
-                  <ArrowRight className="h-4 w-4 ml-2" />
-                </Button>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Bottom section */}
-        <div className="text-center mt-20">
-          <div className="bg-gradient-to-r from-red-500/80 to-red-700/60 backdrop-blur-md border border-[#e0eaff]/20 rounded-3xl p-12 text-white shadow-2xl">
-            <h3 className="text-4xl font-bold mb-6 text-[#fefdf5]">
-              Ready to Transform Disaster Response?
-            </h3>
-            <p className="text-[#fefdf5]/90 mb-8 max-w-2xl mx-auto leading-relaxed text-lg">
-              Join communities, responders, and agencies building resilient
-              disaster response capabilities
+              Introducing <span className={dark ? "text-[#ffe2e0]" : "text-[#e72218]"}>ResQPath</span>
+            </h2>
+            <p
+              className={dark ? "text-[#c5d0e4]" : "text-[#546278]"}
+              style={{ fontFamily: bodyFont, fontWeight: 500, fontSize: 16, lineHeight: "normal" }}
+            >
+              The route view combines a report pin with local terrain so a
+              responder can see a blocked path. On this page it is a product
+              screenshot, not a live flood forecast.
             </p>
-            <div className="flex flex-col sm:flex-row gap-6 justify-center">
-              <Button
-                size="lg"
-                className="bg-[#fefdf5] text-red-600 hover:bg-[#fefdf5]/90 shadow-xl hover:shadow-2xl transition-all duration-300 rounded-2xl px-10 py-4"
+          </div>
+          <div
+            className="relative mt-[44px] w-full"
+            style={{ aspectRatio: "1181 / 714", containerType: "inline-size" }}
+          >
+            <div
+              className="absolute top-0 left-0"
+              style={{
+                width: 1181,
+                height: 714,
+                padding: 10,
+                transform: "scale(calc(100cqi / 1181px))",
+                transformOrigin: "top left",
+              }}
+            >
+              <div
+                role="img"
+                aria-label="ResQPath map preview. A route mark and pin sit on the still, with a Get nearest reports label. Not a live flood forecast."
+                className="relative h-[694px] w-[1161px] overflow-hidden bg-white shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
               >
-                Get Started Today
-              </Button>
+                <div className="pointer-events-none absolute top-0 left-0 h-[694px] w-[1161px] overflow-hidden">
+                  <img
+                    src="/landing/resqpath-still.png"
+                    alt=""
+                    className="absolute max-w-none"
+                    style={{ height: "105.48%", width: "102.98%", left: "-0.97%", top: "-2.31%" }}
+                  />
+                </div>
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute top-0 left-0 h-[694px] w-[1161px]"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse 1354px 893px at 581px 347px, rgba(153,153,153,0) 0%, rgba(204,204,204,0.4) 50%, rgba(255,255,255,0.8) 100%)",
+                  }}
+                />
+                <div aria-hidden className="absolute top-[401px] left-[467px] flex h-[64px] w-[130px] items-center justify-center">
+                  <div className="-rotate-90">
+                    <div className="relative h-[130px] w-[64px]">
+                      <img src="/landing/resqpath-route.svg" alt="" className="absolute top-0 left-1/2 -translate-x-1/2" />
+                    </div>
+                  </div>
+                </div>
+                <img src="/landing/resqpath-pin.svg" alt="" className="absolute top-[428px] left-[466px]" />
+                <div
+                  aria-hidden
+                  className="absolute top-[642px] left-[937px] flex w-[209px] items-center justify-center bg-[#0033ad] p-[10px] text-center text-white"
+                  style={{ fontFamily: bodyFont, fontWeight: 500, fontSize: 16, letterSpacing: "-1.12px", lineHeight: "normal" }}
+                >
+                  Get nearest reports
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section id="mesh" className="bg-[#0c1016] px-4 py-20 text-[#e7eefc] sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-4">
+          <h2
+            className="max-w-3xl text-4xl leading-[1.05] text-[#f4f7ff] sm:text-5xl"
+            style={{ fontFamily: displayFont, fontWeight: 600 }}
+          >
+            Communication, <SerifAccent tone="light">Without Towers</SerifAccent>
+          </h2>
+          <p className="max-w-2xl text-sm leading-relaxed text-[#c5d0e4]">
+            When cellular infrastructure fails, the Android thesis client is
+            designed to bridge phones with Bluetooth Low Energy. That build
+            stays a private thesis archive. The public web app does not run
+            the mesh.
+          </p>
+        </div>
+        <MeshHopVisualization />
+        <div className="mx-auto mt-8 max-w-6xl border border-[#2a3348] py-12">
+          <div className="flex flex-col gap-8 lg:gap-6">
+            <div className="mesh-band-headers grid grid-cols-1 items-start gap-8 border-b border-[#2a3348] pb-8 lg:grid-cols-2 lg:gap-0 lg:divide-x lg:divide-[#2a3348]">
+              <div className="min-w-0 px-8 sm:px-12 lg:pr-10">
+                <MeshColumnHeader
+                  title="From SOS to Rescue in 4 Hops"
+                  body="Each phone relays the signal forward, bypassing destroyed cell towers."
+                />
+              </div>
+              <div className="min-w-0 border-t border-[#2a3348] px-8 sm:px-12 lg:border-t-0 lg:pl-10">
+                <MeshColumnHeader
+                  title="Infrastructure-Independent Design"
+                  body="Purpose-built for Philippine disasters where typhoons destroy cell towers and power grids."
+                />
+              </div>
+            </div>
+            <div className="mesh-band-body grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-0 lg:divide-x lg:divide-[#2a3348]">
+              <div className="min-w-0 px-8 sm:px-12 lg:pr-10">
+                <ol className="m-0 flex list-none flex-col gap-4">
+                  {hops.map(([step, color, label]) => (
+                    <li
+                      key={step}
+                      className="flex min-h-12 items-center gap-4 sm:min-h-14"
+                    >
+                      <span
+                        className="flex size-12 shrink-0 items-center justify-center text-[11px] text-white sm:size-14"
+                        style={{ background: color, fontFamily: bodyFont }}
+                      >
+                        {step}
+                      </span>
+                      <span className="text-sm leading-snug text-[#f4f7ff]" style={{ fontFamily: bodyFont }}>
+                        {label}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div className="min-w-0 border-t border-[#2a3348] px-8 sm:px-12 lg:border-t-0 lg:pl-10">
+                <ul className="m-0 flex list-none flex-col gap-4">
+                  {traits.map(([Icon, title, body]) => (
+                    <li key={title} className="flex min-h-12 gap-4 sm:min-h-14">
+                      <span
+                        className="flex size-12 shrink-0 items-center justify-center self-start bg-[#3d77f5] text-white sm:size-14"
+                        aria-hidden
+                      >
+                        <Icon className="size-5 sm:size-6" strokeWidth={2.25} />
+                      </span>
+                      <div className="min-w-0 flex-1 self-center">
+                        <p className="text-[11px] tracking-[0.14em] text-[#f4f7ff] uppercase" style={{ fontFamily: bodyFont }}>
+                          {title}
+                        </p>
+                        <p className="mt-1 text-sm leading-snug text-[#c5d0e4]" style={{ fontFamily: bodyFont }}>
+                          {body}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

@@ -1,196 +1,121 @@
-import { Button } from "./ui/button";
-import {
-  Menu,
-  X,
-  FacebookIcon,
-  Phone,
-  Monitor,
-} from "lucide-react";
-import { useState } from "react";
-import resqLinkLogo from '../assets/logos/resqlink-android-icon-adaptive.png';
-import { WEB_APP_URL } from "../utils/availability";
+import { Menu, Moon, Sun, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import resqLinkLogo from "../assets/logos/resqlink-android-icon-adaptive.png";
+import { usePageTheme } from "../context/PageTheme";
+import { bodyFont, BrandWordmark } from "./landing/frame";
+import { WebAppLink } from "./WebAppLink";
+
+const links = [
+  { href: "/#features", label: "Features" },
+  { href: "/#mesh", label: "Mesh" },
+  { href: "/#platforms", label: "Platforms" },
+  { href: "/#impact", label: "Impact" },
+];
+
+function ThemeToggle() {
+  const { dark, toggle } = usePageTheme();
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-pressed={dark}
+      aria-label={dark ? "Switch to light page" : "Switch to dark page"}
+      className={`inline-flex cursor-pointer items-center gap-2 border px-3 py-1.5 text-[11px] font-medium tracking-[0.14em] uppercase transition-[background-color,border-color,color] duration-300 ease-out ${
+        dark ? "border-[#3d4d6b] text-[#f6f7f9]" : "border-[#1a1814] text-[#1a1814]"
+      }`}
+    >
+      {dark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+      {dark ? "Light" : "Dark"}
+    </button>
+  );
+}
 
 export function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { dark } = usePageTheme();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const showBar = scrolled || isMenuOpen;
+  const bar = showBar
+    ? dark
+      ? "border-[#2a3348] bg-[#0e131b]/90 text-[#f6f7f9] backdrop-blur-md"
+      : "border-[#d5deea] bg-[#f4f7fb]/90 text-[#1a1814] backdrop-blur-md"
+    : dark
+      ? "border-transparent bg-transparent text-[#f6f7f9]"
+      : "border-transparent bg-transparent text-[#1a1814]";
+  const link = dark ? "text-[#c5d0e4]" : "text-[#3d3a34]";
+  const cta = dark
+    ? "border-[#c5d0e4] text-[#f6f7f9]"
+    : "border-[#1a1814] text-[#1a1814]";
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a08]/80 backdrop-blur-xl border-b border-[#e0eaff]/5">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <div className="flex items-center gap-3 group cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-            <div className="relative">
-              <div className="absolute inset-0 bg-blue-500/20 blur-lg rounded-full group-hover:bg-blue-500/40 transition-all duration-500"></div>
-              <img
-                src={resqLinkLogo}
-                alt="ResQLink"
-                className="h-8 w-8 relative z-10"
-              />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-[#fefdf5] font-bold text-xl tracking-tight leading-none">
-                <span style={{ fontFamily: "'Atkinson Hyperlegible', sans-serif" }}>Res</span><span style={{ fontFamily: "'IBM Plex Mono', monospace" }}>Q</span><span style={{ fontFamily: "'Atkinson Hyperlegible', sans-serif" }}>Link</span>
-              </span>
-              <span className="text-[10px] text-[#e0eaff]/50 font-medium tracking-[0.2em] uppercase mt-1">
-                Emergency Management
-              </span>
-            </div>
-          </div>
+    <nav
+      className={`fixed top-0 right-0 left-0 z-50 border-b transition-[background-color,border-color,color] duration-300 ease-out ${bar}`}
+    >
+      <div className="px-4 sm:px-6">
+        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between">
+          <a href="/#hero" className="flex items-center gap-2">
+            <img src={resqLinkLogo} alt="" className="h-8 w-8" />
+            <BrandWordmark size={18} dark={dark} />
+          </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            <a
-              href="/#hero"
-              className="text-[#fefdf5] hover:text-[#e0eaff] transition-all duration-300 relative group"
-            >
-              Home
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#e0eaff] group-hover:w-full transition-all duration-300"></span>
-            </a>
-            <a
-              href="/#features"
-              className="text-[#fefdf5] hover:text-[#e0eaff] transition-all duration-300 relative group"
-            >
-              Features
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#e0eaff] group-hover:w-full transition-all duration-300"></span>
-            </a>
-            <a
-              href="/#platforms"
-              className="text-[#fefdf5] hover:text-[#e0eaff] transition-all duration-300 relative group"
-            >
-              Platforms
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#e0eaff] group-hover:w-full transition-all duration-300"></span>
-            </a>
-            <a
-              href="/#dashboard"
-              className="text-[#fefdf5] hover:text-[#e0eaff] transition-all duration-300 relative group"
-            >
-              Demo
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#e0eaff] group-hover:w-full transition-all duration-300"></span>
-            </a>
-            <a
-              href="/#availability"
-              className="text-[#fefdf5] hover:text-[#e0eaff] transition-all duration-300 relative group"
-            >
-              Availability
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#e0eaff] group-hover:w-full transition-all duration-300"></span>
-            </a>
-            <a
-              href="/#answers"
-              className="text-[#fefdf5] hover:text-[#e0eaff] transition-all duration-300 relative group"
-            >
-              Answers
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#e0eaff] group-hover:w-full transition-all duration-300"></span>
-            </a>
-          </div>
-
-          {/* Desktop CTA */}
-          <div className="hidden md:flex items-center gap-4">
-            <Button
-              size="sm"
-              className="bg-transparent text-[#e0eaff]/70 border border-[#e0eaff]/20 hover:text-[#e0eaff] hover:border-[#e0eaff]/50 hover:bg-transparent rounded-full px-5 shadow-none cursor-pointer"
-              asChild
-            >
-              <a href={WEB_APP_URL} target="_blank" rel="noopener noreferrer">
-                <Monitor className="h-4 w-4 mr-2" />
-                Open Web App
+          <div className="hidden items-center gap-8 md:flex">
+            {links.map((linkItem) => (
+              <a
+                key={linkItem.href}
+                href={linkItem.href}
+                className={`cursor-pointer text-[11px] font-semibold tracking-[0.18em] uppercase transition-colors hover:text-[#0033ad] ${link}`}
+              >
+                {linkItem.label}
               </a>
-            </Button>
-
-            <Button
-              size="sm"
-              className="bg-transparent text-[#e0eaff]/70 border border-[#e0eaff]/20 hover:text-[#e0eaff] hover:border-[#e0eaff]/50 hover:bg-transparent rounded-full px-6 shadow-none cursor-pointer"
-              onClick={() =>
-                window.open(
-                  "https://www.facebook.com/resqlink.umak",
-                  "_blank"
-                )
-              }
+            ))}
+            <ThemeToggle />
+            <WebAppLink
+              className={`cursor-pointer border px-4 py-2 text-[11px] font-medium tracking-[0.14em] uppercase transition-colors hover:bg-[#0033ad] hover:text-white ${cta}`}
             >
-              <FacebookIcon className="h-4 w-4 mr-2 text-blue-400" />
-              Community
-            </Button>
+              Open Web App
+            </WebAppLink>
           </div>
 
-          {/* Mobile menu button */}
-          <div className="md:hidden">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-              aria-expanded={isMenuOpen}
-              aria-controls="mobile-navigation"
-              className="text-[#fefdf5] bg-transparent border-[#e0eaff]/30 hover:bg-[#e0eaff]/10 hover:text-[#fefdf5]"
+          <div className="flex items-center gap-3 md:hidden">
+            <ThemeToggle />
+            <button
+              type="button"
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              onClick={() => setIsMenuOpen((open) => !open)}
             >
-              {isMenuOpen ? (
-                <X className="h-4 w-4" />
-              ) : (
-                <Menu className="h-4 w-4" />
-              )}
-            </Button>
+              {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Navigation */}
       {isMenuOpen && (
-        <div id="mobile-navigation" className="md:hidden bg-[#161613]/98 backdrop-blur-md border-t border-[#e0eaff]/10">
-          <div className="px-4 py-6 space-y-4" onClick={(event) => {
-            if ((event.target as HTMLElement).closest("a")) setIsMenuOpen(false);
-          }}>
-            <a
-              href="/#hero"
-              className="block text-[#fefdf5] hover:text-[#e0eaff] py-2 transition-colors duration-300"
-            >
-              Home
-            </a>
-            <a
-              href="/#features"
-              className="block text-[#fefdf5] hover:text-[#e0eaff] py-2 transition-colors duration-300"
-            >
-              Features
-            </a>
-            <a
-              href="/#platforms"
-              className="block text-[#fefdf5] hover:text-[#e0eaff] py-2 transition-colors duration-300"
-            >
-              Platforms
-            </a>
-            <a
-              href="/#dashboard"
-              className="block text-[#fefdf5] hover:text-[#e0eaff] py-2 transition-colors duration-300"
-            >
-              Demo
-            </a>
-            <a
-              href="/#availability"
-              className="block text-[#fefdf5] hover:text-[#e0eaff] py-2 transition-colors duration-300"
-            >
-              Availability
-            </a>
-            <a
-              href="/#answers"
-              className="block text-[#fefdf5] hover:text-[#e0eaff] py-2 transition-colors duration-300"
-            >
-              Answers
-            </a>
-
-            <div className="pt-4 border-t border-[#e0eaff]/10 space-y-2">
-              <Button
-                variant="outline"
-                size="sm"
-                className="w-full text-[#e0eaff] bg-[#e0eaff]/10 border-[#e0eaff]/30 hover:bg-[#e0eaff]/20 cursor-pointer"
-                asChild
+        <div className={`border-t px-4 py-4 sm:px-6 md:hidden ${bar}`}>
+          <div className="mx-auto w-full max-w-6xl">
+            {links.map((linkItem) => (
+              <a
+                key={linkItem.href}
+                href={linkItem.href}
+                className={`block py-2 text-sm tracking-[0.14em] uppercase ${dark ? "text-[#f6f7f9]" : "text-[#1a1814]"}`}
+                onClick={() => setIsMenuOpen(false)}
               >
-                <a href={WEB_APP_URL} target="_blank" rel="noopener noreferrer">
-                  <Monitor className="h-4 w-4 mr-1" />
-                  Open Web App
-                </a>
-              </Button>
-              <Button asChild className="w-full bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white shadow-lg cursor-pointer">
-                <a href="tel:911"><Phone className="h-4 w-4 mr-1" />Emergency Hotline</a>
-              </Button>
-            </div>
+                {linkItem.label}
+              </a>
+            ))}
+            <WebAppLink
+              className={`mt-2 inline-flex border px-4 py-2 text-xs tracking-[0.14em] uppercase ${cta}`}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              Open Web App
+            </WebAppLink>
           </div>
         </div>
       )}

@@ -1,106 +1,61 @@
-import { Button } from "./ui/button";
-import { Zap, Shield, Globe, Monitor } from "lucide-react";
-import { AVAILABILITY, WEB_APP_URL } from "../utils/availability";
+import { ArrowUpRight } from "lucide-react";
+import { usePageTheme } from "../context/PageTheme";
+import { DotGrid, SerifAccent, displayFont } from "./landing/frame";
+import { WebAppLink } from "./WebAppLink";
+
+const HERO_DEMO_VIDEO_ID = "q4hs91DaIyA";
 
 export function HeroSection() {
+  const { dark } = usePageTheme();
   return (
-    <section
-      id="hero"
-      className="relative bg-gradient-to-br from-[#161613] via-[#1a1a17] to-[#0a0a08] overflow-hidden"
-    >
-      {/* Gradient Orbs */}
-      <div className="absolute top-1/4 -left-32 w-96 h-96 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-gradient-to-r from-red-500/20 to-orange-500/20 rounded-full blur-3xl"></div>
-
-      <div className="relative z-10 w-full mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
-        <div className="text-center">
-
-          {/* Main Heading */}
-          <h1 className="text-6xl md:text-8xl font-bold text-[#fefdf5] mb-8 tracking-tight">
-            <span className="bg-gradient-to-r from-[#fefdf5] via-[#e0eaff] to-[#fefdf5] bg-clip-text text-transparent">
-              Actionable Intelligence
-            </span>
+    <section id="hero" className={`relative overflow-hidden pt-16 ${dark ? "bg-[#0e131b]" : "bg-[#f4f7fb]"}`}>
+      <DotGrid dark={dark} />
+      <div className="relative z-10 mx-auto grid max-w-6xl items-stretch gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:py-28">
+        <div className="flex flex-col justify-center">
+          <h1
+            className={`max-w-xl text-5xl leading-[0.95] sm:text-6xl ${dark ? "text-[#f4f7ff]" : "text-[#0033ad]"}`}
+            style={{ fontFamily: displayFont, fontWeight: 600 }}
+          >
+            Actionable Intelligence
             <br />
-            <span className="text-[#e0eaff]/80">when lives depend on it</span>
+            <SerifAccent tone={dark ? "light" : "ink"}>When Lives Depend on It</SerifAccent>
           </h1>
-
-          {/* Subtitle */}
-          <p className="text-xl md:text-2xl text-[#e0eaff]/70 max-w-4xl mx-auto mb-12 leading-relaxed">
+          <p className={`mt-6 max-w-md text-sm leading-relaxed ${dark ? "text-[#c5d0e4]" : "text-[#3d4a63]"}`}>
             ResQLink transforms disaster response with AI-powered coordination,
-            real-time intelligence, and seamless multi-agency collaboration.
+            real-time intelligence, and seamless multi-agency collaboration —
+            built for the communities that need it most.
           </p>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-6 justify-center mb-12">
-            <Button
-              size="lg"
-              asChild
-              className="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white shadow-2xl hover:shadow-red-500/25 transition-all duration-300 px-8 py-4 text-lg rounded-2xl"
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <WebAppLink className="inline-flex cursor-pointer items-center justify-center gap-2 bg-[#0033ad] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#00268a]">
+              Open Web App
+              <ArrowUpRight className="h-4 w-4" />
+            </WebAppLink>
+            <a
+              href="#features"
+              className={`inline-flex cursor-pointer items-center justify-center border px-6 py-3 text-sm transition-colors ${dark ? "border-[#3d4d6b] text-[#f6f7f9] hover:bg-[#1a2436]" : "border-[#c5d0e4] bg-white text-[#1a1814] hover:bg-[#e0eaff]"}`}
             >
-              <a href="#dashboard">Explore Simulated Demo</a>
-            </Button>
-            <Button
-              size="lg"
-              asChild
-              className="bg-[#e0eaff]/10 hover:bg-[#e0eaff]/20 text-[#e0eaff] border border-[#e0eaff]/30 hover:border-[#e0eaff]/60 shadow-xl transition-all duration-300 px-8 py-4 text-lg rounded-2xl backdrop-blur-sm"
-            >
-              <a href={WEB_APP_URL} target="_blank" rel="noopener noreferrer">
-                Open Web App
-                <Monitor className="h-5 w-5 ml-2" />
-              </a>
-            </Button>
-          </div>
-
-          <p className="text-[#e0eaff]/70 max-w-3xl mx-auto mb-20 leading-relaxed">
-            {AVAILABILITY.online} {AVAILABILITY.demo} For a real emergency,
-            contact 911 or your local responders.
-          </p>
-
-          {/* Stats */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-            <div className="bg-gradient-to-br from-[#e0eaff]/10 to-[#e0eaff]/5 backdrop-blur-sm border border-[#e0eaff]/20 rounded-2xl p-6">
-              <div className="flex items-center justify-center mb-4">
-                <div className="bg-gradient-to-r from-blue-500 to-blue-600 p-3 rounded-xl">
-                  <Globe className="h-6 w-6 text-white" />
-                </div>
-              </div>
-              <div className="text-3xl font-bold text-[#fefdf5] mb-2">
-                Offline-First Compatibility
-              </div>
-              <div className="text-[#e0eaff]/70">
-                Keeps people connected in all situations
-              </div>
-            </div>
-
-            <div className="bg-gradient-to-br from-[#e0eaff]/10 to-[#e0eaff]/5 backdrop-blur-sm border border-[#e0eaff]/20 rounded-2xl p-6">
-              <div className="flex items-center justify-center mb-4">
-                <div className="bg-gradient-to-r from-green-500 to-green-600 p-3 rounded-xl">
-                  <Shield className="h-6 w-6 text-white" />
-                </div>
-              </div>
-              <div className="text-3xl font-bold text-[#fefdf5] mb-2">
-                Rapid Response Tools
-              </div>
-              <div className="text-[#e0eaff]/70">
-                Enhanced tools for disaster response
-              </div>
-            </div>
-
-            <div className="bg-gradient-to-br from-[#e0eaff]/10 to-[#e0eaff]/5 backdrop-blur-sm border border-[#e0eaff]/20 rounded-2xl p-6">
-              <div className="flex items-center justify-center mb-4">
-                <div className="bg-gradient-to-r from-purple-500 to-purple-600 p-3 rounded-xl">
-                  <Zap className="h-6 w-6 text-white" />
-                </div>
-              </div>
-              <div className="text-3xl font-bold text-[#fefdf5] mb-2">
-                AI-Powered Insights
-              </div>
-              <div className="text-[#e0eaff]/70">
-                Smart Analytics and AI for actionable intelligence
-              </div>
-            </div>
+              See How It Works
+            </a>
           </div>
         </div>
+
+        <aside className="relative w-full min-w-0 min-h-[14rem] lg:min-h-0">
+          <div
+            className={`relative aspect-video w-full overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.12)] lg:absolute lg:inset-0 lg:aspect-auto ${
+              dark ? "ring-1 ring-[#2a3348]" : "ring-1 ring-[#d5deea]"
+            }`}
+          >
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${HERO_DEMO_VIDEO_ID}?rel=0`}
+              title="ResQLink demo walkthrough"
+              className="absolute inset-0 h-full w-full border-0"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+        </aside>
       </div>
     </section>
   );

@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="971.54" height="1038" viewBox="0 0 971.54 1038" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="R-RADIAL GRADIENT" filter="url(#filter0_f_0_4)">
+<ellipse cx="485.77" cy="519" rx="85.7701" ry="119" fill="#E72218"/>
+<mask id="stroke0_0_4" fill="white">
+<path d="M571.54 519C571.54 584.722 533.14 638 485.77 638C438.401 638 400 584.722 400 519C400 453.278 438.401 400 485.77 400C533.14 400 571.54 453.278 571.54 519Z"/>
+</mask>
+<ellipse cx="485.77" cy="519" rx="85.7701" ry="119" stroke-width="2.5" stroke="#EE5F58" mask="url(#stroke0_0_4)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_4" x="0" y="0" width="971.54" height="1038" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="200" result="effect1_foregroundBlur_0_4"/>
+</filter>
+</defs>
+</svg>

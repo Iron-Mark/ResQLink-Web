@@ -1,32 +1,40 @@
 import { PUBLIC_ANSWERS } from "../content/discoverability";
+import { usePageTheme } from "../context/PageTheme";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion";
+import { bodyFont, displayFont } from "./landing/frame";
 
 export function AnswerSection() {
+  const { dark } = usePageTheme();
+  const rule = dark ? "border-[#2a3348]" : "border-[#d5deea]";
+  const question = dark ? "text-[#f6f7f9]" : "text-[#1a1814]";
+  const answer = dark ? "text-[#c5d0e4]" : "text-[#5c574e]";
+
   return (
-    <section
-      id="answers"
-      className="py-32 bg-[#0a0a08] relative"
-    >
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-5xl md:text-6xl font-bold text-[#fefdf5] mb-6 tracking-tight text-center">
-          Answers
-        </h2>
-        <p className="text-xl text-[#e0eaff]/70 max-w-3xl mx-auto mb-12 text-center leading-relaxed">
-          {PUBLIC_ANSWERS[0].answer}
-        </p>
-        <div className="space-y-6">
-          {PUBLIC_ANSWERS.map((item) => (
-            <article
-              key={item.question}
-              className="p-6 bg-[#e0eaff]/5 border border-[#e0eaff]/20 rounded-xl"
+    <section id="faq" className="mx-auto w-full max-w-6xl scroll-mt-20">
+      <h2
+        className="text-4xl tracking-tight"
+        style={{ fontFamily: displayFont, fontWeight: 600, color: dark ? "#f4f7ff" : "#0033ad" }}
+      >
+        FAQ
+      </h2>
+      <Accordion type="single" collapsible className={`mt-6 border-t ${rule}`}>
+        {PUBLIC_ANSWERS.map((item) => (
+          <AccordionItem key={item.question} value={item.question} className={rule}>
+            <AccordionTrigger
+              className={`rounded-none py-5 text-base hover:no-underline ${question}`}
+              style={{ fontFamily: bodyFont }}
             >
-              <h3 className="text-xl font-semibold text-[#fefdf5] mb-3">
-                {item.question}
-              </h3>
-              <p className="text-[#e0eaff]/80 leading-relaxed">{item.answer}</p>
-            </article>
-          ))}
-        </div>
-      </div>
+              {item.question}
+            </AccordionTrigger>
+            <AccordionContent
+              className={`pb-6 text-sm leading-relaxed sm:text-[0.9375rem] sm:leading-7 ${answer}`}
+              style={{ fontFamily: bodyFont }}
+            >
+              {item.answer}
+            </AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
     </section>
   );
 }

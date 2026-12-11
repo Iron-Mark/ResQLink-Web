@@ -3,6 +3,8 @@
   "framework": "vite",
   "outputDirectory": "build",
   "rewrites": [
+    { "source": "/research", "destination": "/research/index.html" },
+    { "source": "/research/", "destination": "/research/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

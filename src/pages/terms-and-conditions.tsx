@@ -1,6 +1,7 @@
 import { Navigation } from "../components/Navigation";
 import resqLinkLogo from '../assets/logos/resqlink-android-icon-adaptive.png';
 import { useEffect } from "react";
+import { PageThemeProvider } from "../context/PageTheme";
 import { updateSEO, DEFAULT_SEO } from "../utils/seo";
 
 export default function TermsAndConditions() {
@@ -9,6 +10,7 @@ export default function TermsAndConditions() {
     updateSEO(DEFAULT_SEO.termsAndConditions);
   }, []);
   return (
+    <PageThemeProvider>
     <div className="w-screen overflow-hidden bg-gradient-to-br from-[#0b0b0a] via-[#111110] to-[#060605] text-[#fefdf5]">
       <Navigation />
 
@@ -137,5 +139,6 @@ export default function TermsAndConditions() {
         </div>
       </main>
     </div>
+    </PageThemeProvider>
   );
 }

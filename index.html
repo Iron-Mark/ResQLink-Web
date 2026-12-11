@@ -57,13 +57,15 @@
     <!-- Icons -->
     <link rel="icon" type="image/png" href="/resqlink-icon.png" />
     <link rel="shortcut icon" href="/resqlink-icon.png" />
+    <link rel="me" href="https://www.facebook.com/resqlink.umak" />
+    <link rel="me" href="https://www.linkedin.com/company/resqlink" />
     
     <!-- Preconnect to External Services -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-    <!-- Fonts: Atkinson Hyperlegible + IBM Plex Mono -->
-    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+    <!-- Fonts from the landing frame: Playfair Display, JetBrains Mono, Space Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Sans:wght@500&family=JetBrains+Mono:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
     
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -71,33 +73,69 @@
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "ResQLink",
-        "description": "AI-powered disaster response platform for community resilience",
-        "url": "https://resqlink.org",
+        "description": "ResQLink is a disaster-response platform from a University of Makati thesis, developed with UMak KALASAG DRRM and Pateros, Pasig, and Makati DRRMO. It is for citizens, rescuers, and local government units.",
+        "url": "https://resqlink.org/",
         "logo": "https://resqlink.org/resqlink-icon.png",
         "sameAs": [
           "https://www.facebook.com/resqlink.umak",
-          "https://twitter.com/ResQLinkPH"
+          "https://www.linkedin.com/company/resqlink",
+          "https://twitter.com/ResQLinkPH",
+          "https://www.umak.edu.ph/academics/college/ccis/",
+          "https://www.facebook.com/people/UMak-KALASAG-DRRM/61557246453652/",
+          "https://www.facebook.com/isangPateros",
+          "https://www.facebook.com/PasigCityDRRMO",
+          "https://www.facebook.com/makatidrrmoffice1"
         ],
         "contactPoint": {
           "@type": "ContactPoint",
-          "contactType": "Customer Support",
-          "email": "info@resqlink.org"
+          "contactType": "customer support",
+          "email": "info@resqlink.org",
+          "availableLanguage": [
+            "en",
+            "fil"
+          ]
         },
         "address": {
           "@type": "PostalAddress",
           "addressCountry": "PH",
           "addressRegion": "Metro Manila"
-        }
+        },
+        "member": [
+          {
+            "@type": "Person",
+            "name": "Villarosa",
+            "jobTitle": "Project Leader & Developer",
+            "url": "https://www.jamthedev.com/"
+          },
+          {
+            "@type": "Person",
+            "name": "Siazon",
+            "jobTitle": "UI/UX Designer & Developer",
+            "url": "https://marksiazon.dev/"
+          },
+          {
+            "@type": "Person",
+            "name": "Tenorio",
+            "jobTitle": "QA & Researcher",
+            "url": "https://www.linkedin.com/in/rallonphilliptenorio/"
+          },
+          {
+            "@type": "Person",
+            "name": "Cuizon",
+            "jobTitle": "QA & Researcher",
+            "url": "https://www.linkedin.com/in/mary-antoinette-cuizon-6aaa10370/"
+          }
+        ]
       }
     </script>
-    
+
     <!-- Additional JSON-LD for SoftwareApplication -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "ResQLink",
-        "description": "AI-powered disaster response and emergency coordination platform",
+        "description": "Web client for ResQLink is a disaster-response platform from a University of Makati thesis, developed with UMak KALASAG DRRM and Pateros, Pasig, and Makati DRRMO. It is for citizens, rescuers, and local government units. Live at https://app.resqlink.org/.",
         "url": "https://app.resqlink.org/",
         "applicationCategory": "Emergency Management Software",
         "operatingSystem": "Web",
@@ -115,7 +153,7 @@
         "@type": "WebSite",
         "name": "ResQLink",
         "url": "https://resqlink.org/",
-        "description": "ResQLink is a disaster-response platform from a University of Makati thesis, developed with UMak KALASAG DRRM. It is for citizens, rescuers, and local government units.",
+        "description": "ResQLink is a disaster-response platform from a University of Makati thesis, developed with UMak KALASAG DRRM and Pateros, Pasig, and Makati DRRMO. It is for citizens, rescuers, and local government units. The thesis Android client targets offline-first coordination: BLE mesh relay between phones, on-device AI triage, and role-specific flows for citizens, rescuers, and LGUs. That Android build remains a private thesis archive. The public web app at https://app.resqlink.org/ supports sign-in plus on-device Demo for Citizen, Rescuer, and LGU. Development partners include UMak KALASAG DRRM and Pateros, Pasig, and Makati DRRMO.",
         "publisher": {
           "@type": "Organization",
           "name": "ResQLink",
@@ -131,48 +169,86 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What is ResQLink?",
+            "name": "What problem does ResQLink address when cellular networks fail during Philippine disasters?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "ResQLink is a disaster-response platform from a University of Makati thesis, developed with UMak KALASAG DRRM. It is for citizens, rescuers, and local government units."
+              "text": "ResQLink is a disaster-response platform from a University of Makati thesis, developed with UMak KALASAG DRRM and Pateros, Pasig, and Makati DRRMO. It is for citizens, rescuers, and local government units. The thesis Android client targets offline-first coordination: BLE mesh relay between phones, on-device AI triage, and role-specific flows for citizens, rescuers, and LGUs. That Android build remains a private thesis archive. The public web app at https://app.resqlink.org/ supports sign-in plus on-device Demo for Citizen, Rescuer, and LGU. Development partners include UMak KALASAG DRRM and Pateros, Pasig, and Makati DRRMO."
             }
           },
           {
             "@type": "Question",
-            "name": "Where do I open the web app?",
+            "name": "Who are the ResQLink thesis authors and what did each team member contribute?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The web app is at https://app.resqlink.org/ This landing page is https://resqlink.org/."
+              "text": "The project was developed as an undergraduate thesis under the College of Computing and Information Sciences at the University of Makati. Author roles on the product: Jam Emmanuel Arevalo Villarosa — Project Leader & Developer; Mark Angelo Daet Siazon — UI/UX Designer & Developer; Rallon Philip Amazona Tenorio — QA & Researcher; Mary Antoinette Piernes Cuizon — QA & Researcher. Jam Emmanuel Arevalo Villarosa, Rallon Philip Amazona Tenorio, Mary Antoinette Piernes Cuizon, and Mark Angelo Daet Siazon are the joint copyright holders of the written thesis (IPOPHL copyright registration 2026-03752-A). Naming or listing authors does not grant permission to copy the paper, source code, screens, or to publish a clone."
             }
           },
           {
             "@type": "Question",
-            "name": "Does Demo send a real emergency request?",
+            "name": "How does the ResQLink landing page dashboard differ from the live web app at app.resqlink.org?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Demo on the web app stays on the device and does not send a live SOS. The dashboard preview on this page uses simulated data and cannot request emergency assistance."
+              "text": "This landing page at https://resqlink.org/ explains the product, hosts FAQ, and embeds an LGU command-center preview that replays simulated incidents for education only — it cannot submit a request for emergency assistance and does not replace 911 or LGU dispatch. The live web app at https://app.resqlink.org/ is where signed-in users and Demo sessions run. Demo opens Citizen, Rescuer, and LGU experiences on the device; demo data stays local and does not send a live SOS through the production emergency pipeline."
             }
           },
           {
             "@type": "Question",
-            "name": "Is there a public Android app?",
+            "name": "Does ResQLink Demo mode register an operational SOS or dispatch real responders?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. There is no public Android release."
+              "text": "No. Demo on the web app is intentionally isolated: it stays on the device and does not send a live SOS to backend services used for real response. The Start Simulated Demo board on this site is a separate frontend replay with fictitious incidents and is not wired to request assistance. ResQLink is research and product demonstration software — not a certified substitute for national emergency hotlines or municipal DRRMO dispatch."
             }
           },
           {
             "@type": "Question",
-            "name": "What should I do in a real emergency?",
+            "name": "Why is the ResQLink Android thesis client not published to Google Play or other public stores?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Contact 911 or your local responders. ResQLink is not a substitute for emergency services."
+              "text": "The full thesis client — BLE mesh, native Kotlin radio paths, offline queues, on-device MobileViT classification, and the Android home widget — was built for academic evaluation and private LGU pilot workflows. The team has not released that APK as a public store listing. Public access today is the marketing site at resqlink.org and the web application at app.resqlink.org. Store badges or download claims on older mockups describe the archived Android build, not a current public install."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should researchers and journalists cite the ResQLink thesis and who holds copyright?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cite the paper as Development of ResQLink: An AI-Based Disaster Communication and Response Platform Using BLE Mesh, MobileViT, and Language Models, IPOPHL copyright registration 2026-03752-A (issued 21 May 2026, class A writings, status Active). The citation notice and record summary live at https://resqlink.org/research/. Copyright holders are the four student authors listed in FAQ; the University of Makati CCIS degree context does not transfer software rights. Registration 2026-03752-A covers the written thesis, not a patent and not the computer program, which remains all rights reserved."
             }
           }
         ]
       }
     </script>
     
+<script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "name": "Development of ResQLink: An AI-Based Disaster Communication and Response Platform Using BLE Mesh, MobileViT, and Language Models",
+        "url": "https://resqlink.org/research/",
+        "datePublished": "2026-05-21",
+        "copyrightYear": 2026,
+        "copyrightNotice": "IPOPHL copyright registration 2026-03752-A, issued 21 May 2026, class A writings, status Active. This record is the paper. It is not a patent and it does not register the software.",
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "IPOPHL Copyright Registration",
+          "value": "2026-03752-A",
+          "url": "https://onlineservices.ipophil.gov.ph/CopyrightSearch/CR_Registrations04smry.asp?so1_CRRegNo=LIKE&sv1_CRRegNo=2026-03752-A&so1_CCRIssuanceDate=%3E%3D&sv1_CCRIssuanceDate=&so2_CCRIssuanceDate=%3C%3D&sv2_CCRIssuanceDate=&so1_Title=LIKE&sv1_Title=&so1_CRAuthor=LIKE&sv1_CRAuthor=&so1_CRHolder=LIKE&sv1_CRHolder=&so1_CRClass=LIKE&sv1_CRClass=&Submit=SEARCH"
+        },
+        "author": [
+          { "@type": "Person", "name": "Jam Emmanuel Arevalo Villarosa" },
+          { "@type": "Person", "name": "Rallon Philip Amazona Tenorio" },
+          { "@type": "Person", "name": "Mary Antoinette Piernes Cuizon" },
+          { "@type": "Person", "name": "Mark Angelo Daet Siazon" }
+        ],
+        "copyrightHolder": [
+          { "@type": "Person", "name": "Jam Emmanuel Arevalo Villarosa" },
+          { "@type": "Person", "name": "Rallon Philip Amazona Tenorio" },
+          { "@type": "Person", "name": "Mary Antoinette Piernes Cuizon" },
+          { "@type": "Person", "name": "Mark Angelo Daet Siazon" }
+        ]
+      }
+    </script>
+
     <!-- Verification Tags (optional - add your codes) -->
     <!-- Google Site Verification -->
     <!-- <meta name="google-site-verification" content="your-code-here" /> -->
