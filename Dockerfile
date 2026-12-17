@@ -1,5 +1,5 @@
 # Stage 1: Build using the same npm lockfile as local checks and CI.
-FROM node:22-alpine AS builder
+FROM node:26-alpine AS builder
 
 WORKDIR /app
 

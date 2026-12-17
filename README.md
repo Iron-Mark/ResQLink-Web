@@ -21,7 +21,7 @@ remains blocked by the tracked licensing, credential, signing and device gates.
 
 ## Prerequisites
 
-- **Node.js** v22+ and npm; local checks and the Docker builder use Node 22.
+- **Node.js** v26+ and npm; local checks, CI, and the Docker builder use Node 26.
 
 ## Getting Started
 
@@ -144,7 +144,7 @@ flow. The terms page is clearly marked as archived thesis-beta terms.
 
 ## Docker
 
-Multi-stage build: Node 22/npm lockfile → Nginx serving `build/` with SPA fallback.
+Multi-stage build: Node 26/npm lockfile → Nginx serving `build/` with SPA fallback.
 The Docker context excludes environments, Git metadata and generated outputs.
 
 ```bash
@@ -174,4 +174,4 @@ a grant of permission to use, copy, modify, or redistribute it.
 
 ---
 
-_Last updated: 2026-08-19_
+_Last updated: 2026-12-17_
