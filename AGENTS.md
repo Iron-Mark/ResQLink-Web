@@ -23,3 +23,4 @@ History is mostly imperative (`Fix ...`, `Refactor ...`, `Enhance ...`). Keep su
 ## Repository Hygiene Refresh
 - Refreshed and verified on 2026-11-23.
 - `npm run check` runs `vitest run` (`vitest ^4.1.12`) followed by `vite build`; `Dockerfile` and `nginx.conf` provide the current npm/nginx static build path (`e9d4d13`).
+- 2026-12-17: Upgraded runtime, CI, and Dockerfile builder to Node 26 LTS (`engines.node: "26.x"`, `node:26-alpine`, `@types/node` `^26`).
